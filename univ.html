@@ -2,18 +2,18 @@
 <html lang="ko">
 <head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TQ6L9ZB5E8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TQ6L9ZB5E8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TQ6L9ZB5E8');
+  </script>
 
-  gtag('config', 'G-TQ6L9ZB5E8');
-</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>내신 예상 대학 · 진로별 지원 라인 진단기 (9등급제·5등급제)</title>
-  <meta name="description" content="내신 평균 등급과 희망 직업·학과를 입력하면 상향·적정·안정 예상 대학 라인과 추천 학과, 생기부 세특 키워드까지 한 번에 확인하는 무료 진단 도구입니다.">
+  <meta name="description" content="내신 평균 등급과 희망 직업·학과를 입력하면 해당 진로에 맞는 상향·적정·안정 예상 대학 라인과 추천 학과, 생기부 세특 키워드를 한 번에 확인하는 무료 진단 도구입니다.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://neis-byte.vercel.app/univ.html">
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="학생부·내신 도구 모음">
   <meta property="og:title" content="내신 예상 대학 · 진로별 지원 라인 진단기">
-  <meta property="og:description" content="내 내신 등급과 희망 직업으로 갈 수 있는 예상 대학 라인(상향·적정·안정)과 추천 학과를 5초 만에 확인하세요.">
+  <meta property="og:description" content="내 내신 등급과 희망 직업에 딱 맞는 예상 대학 라인(상향·적정·안정)과 추천 학과를 5초 만에 확인하세요.">
   <meta property="og:url" content="https://neis-byte.vercel.app/univ.html">
   <meta name="twitter:card" content="summary">
 
@@ -60,7 +60,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 상단 네비게이션 */
     .navbar {
       background: var(--bg);
       border-bottom: 1px solid var(--line);
@@ -133,7 +132,6 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
     }
 
-    /* 저장된 내신 불러오기 배너 */
     .sync-banner {
       display: none;
       align-items: center;
@@ -160,7 +158,6 @@
     }
     .sync-btn:hover { background: var(--blue-dark); }
 
-    /* 토글 스위치 */
     .top-controls {
       display: flex;
       flex-wrap: wrap;
@@ -193,7 +190,6 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
-    /* 입력 필드 */
     .field-group { margin-bottom: 20px; }
     .field-label {
       display: flex;
@@ -250,7 +246,6 @@
       box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.12);
     }
 
-    /* 희망 계열 칩 */
     .chip-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -289,7 +284,6 @@
     }
     .submit-btn:hover { background: var(--blue-dark); }
 
-    /* 결과 영역 */
     .result-head {
       display: flex;
       flex-wrap: wrap;
@@ -331,10 +325,11 @@
     .tier-box.safe .tier-tag { background: #cef2df; color: #027a42; }
 
     .tier-name {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 6px;
+      line-height: 1.35;
     }
     .tier-univs {
       font-size: 13.5px;
@@ -354,7 +349,6 @@
     }
     .special-note.show { display: block; }
 
-    /* 추천 학과 & 생기부 키워드 */
     .rec-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -413,7 +407,6 @@
     .btn-soft { background: var(--soft-2); color: var(--sub); }
     .btn-soft:hover { background: #e5e8eb; color: var(--text); }
 
-    /* 면책 안내 박스 */
     .disclaimer {
       background: var(--soft);
       border: 1px solid var(--line);
@@ -426,7 +419,6 @@
     }
     .disclaimer strong { color: var(--text); }
 
-    /* 가이드 & FAQ */
     .section-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
     .section-desc { font-size: 14px; color: var(--sub); margin-bottom: 14px; }
     .guide-table {
@@ -498,7 +490,7 @@
   <main class="container">
     <header class="hero">
       <h1>내신 예상 대학 · 지원 라인 진단기</h1>
-      <p>내신 평균 등급과 희망 직업·학과를 입력하면 참고용 지원 라인과 추천 학과, 생기부 탐구 키워드를 정리해 드립니다.</p>
+      <p>내신 평균 등급과 희망 직업·학과를 입력하면 해당 진로에 맞는 지원 라인과 추천 학과, 생기부 탐구 키워드를 정리해 드립니다.</p>
     </header>
 
     <!-- 입력 카드 -->
@@ -535,7 +527,7 @@
           <span>희망 직업 또는 관심 학과</span>
           <span class="field-hint">직접 입력하거나 아래 버튼을 선택하세요</span>
         </div>
-        <input type="text" id="career-input" placeholder="예: 개발자, 간호사, 교사, 경영학과, 체육, 심리상담사, 반도체..." oninput="onCareerTextInput()">
+        <input type="text" id="career-input" placeholder="예: 개발자, 스포츠, 간호사, 교사, 경영학과, 심리상담사, 반도체..." oninput="onCareerTextInput()">
         <div class="chip-wrap" id="chip-wrap"></div>
       </div>
 
@@ -590,54 +582,54 @@
 
       <div class="disclaimer">
         <strong>※ 안내: 본 결과는 정확한 합격 예측이 아닙니다.</strong><br>
-        최근 일반고 수시 학생부교과·종합 전형의 대략적인 입시 경향을 바탕으로 정리한 <strong>참고용 가이드</strong>입니다. 실제 합격 가능성은 대학별 반영 과목·수능 최저학력기준·학과 인기(의약학/컴공/교대 등)·고교 유형(일반고/특목·자사고)·생기부 경쟁력에 따라 크게 달라지므로, 실제 원서 접수 시에는 반드시 대학 입학처 전년도 입결 자료와 담임 선생님 상담을 기준으로 판단하세요.
+        선택한 진로·계열의 대학 개설 현황과 일반고 수시 입시 경향을 바탕으로 정리한 <strong>참고용 가이드</strong>입니다. 실제 합격 가능성은 대학별 반영 과목·수능 최저학력기준·실기 여부·고교 유형·생기부 경쟁력에 따라 크게 달라지므로, 원서 접수 시 반드시 각 대학 입학처 전년도 입결 자료와 담임 선생님 상담을 기준으로 판단하세요.
       </div>
     </section>
 
     <!-- SEO & 입시 가이드 섹션 -->
     <section class="card">
       <h2 class="section-title">내신 등급별 일반고 수시 지원 라인 참고표</h2>
-      <p class="section-desc">일반고 학생부교과 전형 기준의 대략적인 구간이며, 수능 최저 유무와 학과에 따라 0.3~0.7등급 이상 차이가 발생할 수 있습니다.</p>
+      <p class="section-desc">일반고 학생부교과 전형 기준의 대략적인 구간이며, 계열(의약학·사범·예체능 등)과 수능 최저 유무에 따라 0.3~0.7등급 이상 차이가 발생할 수 있습니다.</p>
 
       <table class="guide-table">
         <thead>
           <tr>
             <th>9등급제 기준</th>
             <th>5등급제 환산(참고)</th>
-            <th>대표 대학군 (참고용)</th>
+            <th>대표 대학군 (일반 학과 참고용)</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>1.0 ~ 1.4등급</td><td>1.0 ~ 1.1등급</td><td>의치한약수, 서울대·연세대·고려대(SKY), KAIST 등 최상위권</td></tr>
+          <tr><td>1.0 ~ 1.4등급</td><td>1.0 ~ 1.1등급</td><td>서울대·연세대·고려대(SKY), KAIST·포스텍, 의치한약수 최상위권</td></tr>
           <tr><td>1.5 ~ 1.9등급</td><td>1.1 ~ 1.3등급</td><td>서강대·성균관대·한양대(서성한), 중앙대·경희대·한국외대·시립대(중경외시)</td></tr>
-          <tr><td>2.0 ~ 2.5등급</td><td>1.3 ~ 1.6등급</td><td>건국대·동국대·홍익대(건동홍), 숙명여대, 서울 상위권·교대(일부)</td></tr>
+          <tr><td>2.0 ~ 2.5등급</td><td>1.3 ~ 1.6등급</td><td>건국대·동국대·홍익대(건동홍), 숙명여대, 서울 상위권·주요 특수목적대</td></tr>
           <tr><td>2.6 ~ 3.2등급</td><td>1.6 ~ 2.0등급</td><td>국민대·숭실대·세종대·단국대(국숭세단), 인하대·아주대·에리카, 지거국(부산·경북 등)</td></tr>
           <tr><td>3.3 ~ 4.0등급</td><td>2.0 ~ 2.5등급</td><td>광운대·명지대·상명대·가톨릭대(광명상가), 인천대·가천대·경기대(인가경), 지거국 중위권</td></tr>
           <tr><td>4.1 ~ 5.0등급</td><td>2.5 ~ 3.1등급</td><td>수도권 중위권(수원대·강남대·용인대·한신대 등), 충청·강원·지방 국립대</td></tr>
-          <tr><td>5.1등급 이하</td><td>3.1등급 이하</td><td>지방 사립대, 수도권·지방 우수 전문대학(취업 특화 학과 포함)</td></tr>
+          <tr><td>5.1등급 이하</td><td>3.1등급 이하</td><td>지방 사립대, 수도권·지방 취업 특화 우수 전문대학</td></tr>
         </tbody>
       </table>
 
       <h3 style="font-size:16px; font-weight:800; margin:24px 0 4px;">자주 묻는 질문 (FAQ)</h3>
 
       <div class="faq-item">
-        <div class="faq-q">Q1. 학생부교과와 학생부종합은 내신 컷이 얼마나 다른가요?</div>
-        <div class="faq-a">학생부교과 전형은 내신 등급이 정량적으로 가장 중요하며 수능 최저학력기준 충족 여부가 변수가 됩니다. 반면 학생부종합 전형은 세특·탐구 역량·전공 적합성이 함께 평가되므로, 활동 완성도가 높다면 교과 컷보다 0.2~0.5등급 이상 상향 합격하는 사례도 나옵니다.</div>
+        <div class="faq-q">Q1. 희망 직업에 따라 추천 대학이 달라지나요?</div>
+        <div class="faq-a">네. 예를 들어 체육·스포츠 계열을 선택하면 의대나 공대 대신 체육교육과·스포츠과학·스포츠산업학과가 개설된 대학 중심으로, 교육 계열을 선택하면 교대·사범대 중심으로 계열에 맞는 대학 라인을 보여줍니다.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Q2. 5등급제 내신은 어떻게 예상 대학을 계산하나요?</div>
-        <div class="faq-a">고교학점제 5등급제는 1등급이 상위 10%(기존 9등급제 약 1~2.4등급 구간)로 폭이 넓어졌습니다. 본 도구는 누적 백분위 기준으로 9등급제 구간에 대략적으로 대응해 참고 라인을 보여주며, 5등급제 첫 입시 데이터가 누적되기 전까지는 백분위·원점수·세특 경쟁력이 더욱 중요해집니다.</div>
+        <div class="faq-q">Q2. 학생부교과와 학생부종합은 내신 컷이 얼마나 다른가요?</div>
+        <div class="faq-a">학생부교과 전형은 내신 등급과 수능 최저학력기준 충족 여부가 핵심입니다. 반면 학생부종합 전형은 세특·탐구 역량·전공 적합성이 함께 평가되므로, 활동 완성도가 높다면 교과 컷보다 0.2~0.5등급 이상 상향 합격하는 사례도 나옵니다.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Q3. 아까 내신 계산기에서 입력한 점수를 바로 쓸 수 있나요?</div>
+        <div class="faq-q">Q3. 5등급제 내신은 어떻게 예상 대학을 계산하나요?</div>
+        <div class="faq-a">고교학점제 5등급제는 1등급이 상위 10%로 폭이 넓어졌습니다. 본 도구는 누적 백분위 기준으로 9등급제 구간에 대략적으로 대응해 참고 라인을 보여주며, 5등급제에서는 원점수·과목 선택·세특 경쟁력이 더욱 중요해집니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q4. 아까 내신 계산기에서 입력한 점수를 바로 쓸 수 있나요?</div>
         <div class="faq-a">네. 상단 '내신 등급' 메뉴에서 과목별 점수를 입력해 두셨다면 이 페이지 상단에 자동으로 '내 내신 불러오기' 버튼이 표시됩니다. 클릭 한 번으로 본인의 누적 평균 등급과 등급제를 그대로 가져와 진단할 수 있습니다.</div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">Q4. 희망 직업을 아직 못 정했는데 어떻게 쓰면 좋을까요?</div>
-        <div class="faq-a">입력 칸을 비워두거나 관심 가는 계열 버튼(예: IT·개발, 경영·금융, 미디어 등)을 여러 개 번갈아 눌러보며 추천 학과와 생기부 세특 키워드를 비교해 보세요. 마음에 드는 키워드를 골라 상단 '바이트 계산기'에서 바로 초안을 작성해 볼 수 있습니다.</div>
       </div>
     </section>
 
@@ -656,338 +648,159 @@
     let selectedCareerKey = 'it';
     let savedGpaInfo = null;
 
-    const TIERS = [
-      { name: '최상위권 (의치한약수·SKY)', univs: '서울대 · 연세대 · 고려대 · KAIST · 포스텍 · 의예/치의/한의/약학/수의예' },
-      { name: '상위권 (서성한·중경외시)', univs: '서강대 · 성균관대 · 한양대 · 중앙대 · 경희대 · 한국외대 · 서울시립대 · 이화여대' },
-      { name: '인서울 중상위 (건동홍·숙명)', univs: '건국대 · 동국대 · 홍익대 · 숙명여대 · 서울과기대 · 교육대(일부)' },
-      { name: '인서울·거점국립 (국숭세단·인아)', univs: '국민대 · 숭실대 · 세종대 · 단국대 · 인하대 · 아주대 · 한양대(ERICA) · 부산대 · 경북대' },
-      { name: '서울·수도권 주요 (광명상가·인가경)', univs: '광운대 · 명지대 · 상명대 · 가톨릭대 · 인천대 · 가천대 · 경기대 · 충남대 · 전남대' },
-      { name: '수도권·지방 국립대권', univs: '수원대 · 강남대 · 용인대 · 한신대 · 안양대 · 충북대 · 강원대 · 전북대 · 공주대' },
-      { name: '지방 사립·취업 특화 대학권', univs: '대전/충청·영남·호남 주요 사립대 · 수도권/지방 취업 특화 전문대학(간호·IT·보건 등)' }
-    ];
-
+    // 12개 계열별 맞춤형 7단계 대학 라인 + 최상위 도전(topUp) + 하위 안정(bottomSafe)
     const CAREERS = {
       it: {
         label: 'IT·개발·AI',
-        match: ['개발', '컴퓨터', '컴공', '코딩', '프로그래머', '인공지능', 'ai', '소프트웨어', '데이터', '보안', '게임', 'it'],
+        match: ['개발', '컴퓨터', '컴공', '코딩', '프로그래머', '인공지능', 'ai', '소프트웨어', '데이터', '보안', '게임', 'it', '웹', '앱'],
         majors: ['컴퓨터공학과', '소프트웨어학과', '인공지능학과', '데이터사이언스학과', '정보보안학과'],
-        keywords: ['알고리즘 효율성 비교', '머신러닝 모델 구현', '데이터 시각화 탐구', '오픈소스·웹 프로젝트']
+        keywords: ['알고리즘 효율성 비교', '머신러닝 모델 구현', '데이터 시각화 탐구', '웹·앱 프로젝트 개발'],
+        topUp: { name: '국내 최상위 IT·AI 도전', univs: '서울대 컴퓨터공학부 · KAIST 전산학부 · 연세대·고려대 계약학과(반도체/AI)' },
+        bottomSafe: { name: '취업 특화 IT·소프트웨어', univs: '수도권/지방 우수 전문대 소프트웨어·AI·보안학과 · 지방 사립대 IT융합' },
+        tiers: [
+          { name: '최상위 SW·AI권', univs: '서울대(컴공) · KAIST · 포스텍 · 연세대(컴퓨터과학) · 고려대(컴퓨터·데이터과학)' },
+          { name: '상위권 SW중심대학', univs: '서강대(컴공) · 성균관대(소프트웨어) · 한양대(컴퓨터소프트웨어) · 중앙대(AI·SW) · 경희대(소프트웨어융합)' },
+          { name: '인서울 중상위 IT권', univs: '건국대(컴공) · 동국대(컴공·AI) · 홍익대(컴공) · 서울시립대(컴퓨터과학) · 서울과기대(컴공)' },
+          { name: '인서울·거점 SW특화권', univs: '국민대(소프트웨어) · 숭실대(컴퓨터·AI) · 세종대(SW·데이터) · 단국대 · 인하대 · 아주대 · 부산대·경북대(컴공)' },
+          { name: '서울·수도권 IT권', univs: '광운대(소프트웨어) · 가천대(AI·소프트웨어) · 명지대 · 상명대 · 인천대 · 경기대 · 충남대·전남대(컴공)' },
+          { name: '수도권·지방 국립 IT권', univs: '수원대 · 강남대 · 한신대 · 안양대 · 충북대 · 강원대 · 전북대 · 공주대(컴퓨터·SW계열)' },
+          { name: '지방 사립·실무 IT권', univs: '지방 사립대 컴퓨터·게임·보안학과 · 동양미래대·인하공전 등 수도권 IT 특화 전문대' }
+        ]
+      },
+      sport: {
+        label: '체육·스포츠',
+        match: ['체육', '스포츠', '볼링', '축구', '야구', '농구', '배드민턴', '수영', '헬스', '트레이너', '재활', '운동', '선수', '체대', '코치', '피트니스'],
+        majors: ['체육교육과', '스포츠과학과', '스포츠산업·마케팅학과', '운동재활복지학과', '사회체육학과'],
+        keywords: ['스포츠 생체역학·동작 분석', '운동 손상 예방과 테이핑', '데이터 기반 경기력 분석', '스포츠 마케팅과 팬덤 산업'],
+        special: '체육·스포츠 계열은 내신+실기 비중이 높은 대학과 비실기(학생부종합·스포츠산업 등) 전형이 나뉩니다. 지원 희망 대학의 실기 반영 여부와 종목을 반드시 먼저 확인하세요.',
+        topUp: { name: '국내 최상위 체육·스포츠 도전', univs: '서울대 체육교육과 · 연세대 체육교육학과/스포츠응용산업학과 · 고려대 체육교육과' },
+        bottomSafe: { name: '실무·재활·트레이닝 특화', univs: '수도권/지방 전문대 스포츠재활·생활체육·레저스포츠과 · 지방 사립대 체육계열' },
+        tiers: [
+          { name: '최상위 체육·스포츠권 (SKY)', univs: '서울대(체육교육) · 연세대(체육교육·스포츠응용산업) · 고려대(체육교육)' },
+          { name: '상위권 스포츠과학·산업권', univs: '성균관대(스포츠과학) · 한양대(스포츠산업과학) · 중앙대(스포츠과학) · 경희대(체육·스포츠의학·스포츠지도) · 이화여대(체육과학)' },
+          { name: '체대 명문·인서울 체교권', univs: '한국체육대(체육·스포츠청소년지도·사회체육) · 건국대(체육교육) · 동국대(체육교육) · 서울시립대(스포츠과학) · 한국외대(국제스포츠레저)' },
+          { name: '인서울·거점국립 체육권', univs: '국민대(스포츠교육·산업레저) · 숭실대(스포츠학부) · 세종대(체육) · 단국대(스포츠경영·운동처방재활) · 인하대(체교·스포츠) · 부산대·경북대(체교·스포츠)' },
+          { name: '수도권 주요 체대·지거국권', univs: '용인대(체육·스포츠레저·특수체육) · 인천대(체육·운동건강) · 가천대(체육·운동재활) · 경기대(체육·스포츠과학) · 상명대 · 충남대·전남대(스포츠과학)' },
+          { name: '수도권·지방 국립 체육권', univs: '명지대(자연·스포츠학부) · 수원대 · 강남대 · 한신대 · 강원대 · 충북대 · 전북대 · 공주대(체육·스포츠계열)' },
+          { name: '지방 사립·실무 스포츠권', univs: '지방 사립대 체육·레저·운동재활학과 · 수도권/지방 전문대 스포츠재활·트레이닝·생활체육과' }
+        ]
       },
       med: {
         label: '의학·약학·수의',
         match: ['의사', '의대', '의예', '약사', '약대', '치과', '치대', '한의사', '한의대', '수의사', '수의대'],
         majors: ['의예과', '치의예과', '약학과', '한의예과', '수의예과'],
         keywords: ['질병 발병 기전 탐구', '신약 전달 시스템 분석', '의료 윤리·공공의료', '생명과학 심화 실험'],
-        special: '의치한약수 계열은 일반 학과와 달리 전국 최상위권(9등급제 기준 약 1.0~1.5등급대 + 높은 수능 최저)이 요구됩니다. 현재 내신이 해당 구간보다 낮다면 생명·보건·간호 계열이나 정시·편입 경로도 함께 검토해 보세요.'
+        special: '의치한약수 계열은 일반 학과와 달리 전국 최상위권(9등급제 기준 약 1.0~1.5등급대 + 높은 수능 최저)이 요구됩니다. 현재 내신이 2등급대 이하라면 정시 준비나 생명·바이오·간호 계열 병행을 함께 검토해 보세요.',
+        topUp: { name: '메이저 의예·치의예 도전', univs: '서울대 의예과 · 연세대 의예과 · 가톨릭대·성균관대·울산대 의예과' },
+        bottomSafe: { name: '보건·의료 실무 및 장기 준비', univs: '지방 사립대 바이오·임상병리·보건계열 · 전문대 간호/보건계열(학사편입·정시 병행)' },
+        tiers: [
+          { name: '의치한약수 최상위권', univs: '서울대·연세대·고려대·가톨릭대·성균관대 의예과 · 수도권 치의예/약학과' },
+          { name: '지방 의약학·수의예권 (최저 필수)', univs: '지방 국립/사립 의예과(지역인재 포함) · 지방 치의예·한의예·약학과 · 건국대/지거국 수의예과' },
+          { name: '상위권 생명·의생명 연계권', univs: '연고대·서성한·중경외시 생명과학·의생명공학·약과학과 (정시·편입 병행 추천)' },
+          { name: '인서울·거점 바이오·간호 연계권', univs: '건동홍·국숭세단·인하대·아주대·부산대·경북대 생명공학·바이오·간호학과' },
+          { name: '수도권 보건·바이오 연계권', univs: '가천대·인천대·을지대·차의과학대 바이오·보건·의공학과' },
+          { name: '수도권·지방 국립 생명·보건권', univs: '충남대·전남대·충북대·강원대·수원대 생명과학·보건의료계열' },
+          { name: '지방 사립·전문대 보건 연계권', univs: '지방 사립대 바이오·임상병리·물리치료학과 · 우수 전문대 보건계열' }
+        ]
       },
       nurse: {
         label: '간호·보건·바이오',
-        match: ['간호', '보건', '물리치료', '작업치료', '방사선', '임상병리', '치위생', '생명', '바이오', '제약'],
-        majors: ['간호학과', '생명공학과', '물리치료학과', '임상병리학과', '보건행정학과'],
-        keywords: ['환자 안전·감염 관리', '유전자 가위(CRISPR) 윤리', '고령화 시대 지역보건', '항체·백신 작용 원리']
+        match: ['간호', '보건', '물리치료', '작업치료', '방사선', '임상병리', '치위생', '생명', '바이오', '제약', '응급구조'],
+        majors: ['간호학과', '생명공학과', '물리치료학과', '임상병리학과', '방사선학과'],
+        keywords: ['환자 안전·감염 관리', '유전자 가위(CRISPR) 윤리', '고령화 시대 지역보건', '항체·백신 작용 원리'],
+        topUp: { name: '국내 최상위 간호·생명 도전', univs: '서울대 간호대학 · 연세대 간호학과 · 고려대 간호·생명과학부' },
+        bottomSafe: { name: '취업률 높은 전문대 보건계열', univs: '수도권/지방 우수 전문대 간호학과(4년제)·물리치료·방사선·치위생과' },
+        tiers: [
+          { name: '최상위 간호·바이오권', univs: '서울대(간호) · 연세대(간호·생명) · 고려대(간호·바이오) · 가톨릭대(간호)' },
+          { name: '상위권 대학병원 연계 간호권', univs: '성균관대(바이오) · 중앙대(간호) · 경희대(간호) · 한양대(간호) · 이화여대(간호)' },
+          { name: '인서울·거점 상위 간호·보건권', univs: '아주대(간호) · 인하대(간호) · 성신여대(간호) · 부산대·경북대(간호) · 연세대(미래·간호)' },
+          { name: '수도권·지거국 주요 간호·보건권', univs: '가천대(간호·물리치료) · 단국대(천안·간호) · 건국대(글로컬·간호) · 충남대·전남대(간호)' },
+          { name: '보건 특화·지방 국립 간호권', univs: '을지대(간호·임상병리) · 차의과학대(간호) · 삼육대(간호) · 강원대·충북대·전북대(간호·보건)' },
+          { name: '수도권·지방 사립 간호·보건권', univs: '수원대·신한대·대진대·순천향대·건양대·인제대(간호·물리치료·방사선·작업치료)' },
+          { name: '지방 사립·전문대 간호·보건권', univs: '서울여자간호대·삼육보건대·동남보건대·신구대 등 보건 특화 전문대 간호(4년제)·보건과' }
+        ]
       },
       eng: {
         label: '공학·반도체·기계',
-        match: ['공학', '반도체', '전자', '전기', '기계', '화학공학', '화공', '신소재', '건축', '토목', '항공', '우주', '로봇', '자동차'],
+        match: ['공학', '반도체', '전자', '전기', '기계', '화학공학', '화공', '신소재', '건축', '토목', '항공', '우주', '로봇', '자동차', '배터리'],
         majors: ['전자공학과', '반도체공학과', '기계공학과', '화학공학과', '신소재공학과', '건축학과'],
-        keywords: ['반도체 공정 미세화 한계', '친환경 에너지 효율 설계', '열역학·유체역학 응용', '스마트 팩토리·로봇 제어']
+        keywords: ['반도체 공정 미세화 한계', '친환경 에너지 효율 설계', '열역학·유체역학 응용', '스마트 팩토리·로봇 제어'],
+        topUp: { name: '국내 최상위 공대·계약학과 도전', univs: '서울대 공과대학 · KAIST · 포스텍 · 연세대·고려대 반도체/모빌리티 계약학과' },
+        bottomSafe: { name: '취업 특화 공학·계약학과', univs: '수도권/지방 공학 특화 전문대(인하공전·경기과기대 등) · 지방 사립대 기계·전기' },
+        tiers: [
+          { name: '최상위 공대·과학기술원', univs: '서울대(공대) · KAIST · 포스텍 · 연세대(공대) · 고려대(공대)' },
+          { name: '상위권 명문 공대권', univs: '한양대(공대·반도체) · 성균관대(공대·반도체) · 서강대(전자·화공) · 중앙대·경희대(공대)' },
+          { name: '인서울 중상위 공대권', univs: '서울시립대(공대) · 건국대(공대) · 동국대(공대) · 홍익대(공대·건축) · 서울과기대(공대)' },
+          { name: '전통 공대 강자·지거국권', univs: '인하대(공대) · 아주대(공대) · 한양대(ERICA) · 국민대(자동차) · 숭실대 · 세종대 · 부산대·경북대(전자·기계)' },
+          { name: '수도권 공대·지거국 중위권', univs: '광운대(전자) · 한국항공대 · 가천대(반도체) · 인천대 · 명지대(자연) · 충남대·전남대(공대)' },
+          { name: '수도권·지방 국립 공대권', univs: '한국공학대 · 한밭대 · 금오공대 · 충북대 · 강원대 · 전북대 · 수원대(기계·전기·전자)' },
+          { name: '지방 사립·실무 공학권', univs: '지방 사립대 기계·전기·건축·신소재학과 · 인하공전·유한대·경기과기대 등 공학 전문대' }
+        ]
       },
       biz: {
         label: '경영·경제·금융',
-        match: ['경영', '경제', '금융', '회계', '세무', '마케팅', '마케터', '창업', 'ceo', '은행', '증권', '무역', '상경'],
+        match: ['경영', '경제', '금융', '회계', '세무', '마케팅', '마케터', '창업', 'ceo', '은행', '증권', '무역', '상경', '사업'],
         majors: ['경영학과', '경제학과', '금융공학과', '회계·세무학과', '국제무역학과'],
-        keywords: ['ESG 경영과 기업가치', '행동경제학 소비 심리', '금리 변동과 거시경제', '플랫폼 비즈니스 수익모델']
+        keywords: ['ESG 경영과 기업가치', '행동경제학 소비 심리', '금리 변동과 거시경제', '플랫폼 비즈니스 수익모델'],
+        topUp: { name: '국내 최상위 상경계열 도전', univs: '서울대 경영대학/경제학부 · 연세대·고려대 경영/경제학과' },
+        bottomSafe: { name: '실무 회계·세무·경영 특화', univs: '지방 사립대 경영·세무회계학과 · 수도권 전문대 세무회계·경영·금융과' },
+        tiers: [
+          { name: '최상위 상경권 (SKY)', univs: '서울대(경영·경제) · 연세대(경영·경제) · 고려대(경영·경제)' },
+          { name: '상위권 상경·금융권', univs: '서강대(경영·경제) · 성균관대(글로벌경영·경제) · 한양대(경영·파이낸스) · 중앙대(경영경제) · 경희대 · 한국외대 · 서울시립대(세무·경영)' },
+          { name: '인서울 중상위 상경권', univs: '이화여대(경영·경제) · 건국대(경영·경제) · 동국대(경영·회계) · 홍익대(경영) · 숙명여대(경영·경제)' },
+          { name: '인서울·거점국립 상경권', univs: '국민대(경영·재무금융) · 숭실대(경영·금융) · 세종대(경영) · 단국대 · 인하대 · 아주대(금융공학) · 부산대·경북대(경영·경제)' },
+          { name: '서울·수도권 주요 상경권', univs: '광운대 · 명지대 · 상명대 · 가톨릭대 · 인천대 · 가천대 · 경기대 · 충남대·전남대(경영·경제)' },
+          { name: '수도권·지방 국립 상경권', univs: '수원대 · 강남대(세무) · 한신대 · 안양대 · 충북대 · 강원대 · 전북대(경영·무역·회계)' },
+          { name: '지방 사립·실무 경영권', univs: '지방 사립대 경영·회계·유통마케팅학과 · 수도권/지방 전문대 세무회계·비즈니스과' }
+        ]
       },
       media: {
         label: '미디어·콘텐츠·디자인',
-        match: ['미디어', 'pd', '방송', '언론', '기자', '광고', '홍보', '영상', '유튜버', '영화', '디자인', '웹툰', '콘텐츠'],
+        match: ['미디어', 'pd', '방송', '언론', '기자', '광고', '홍보', '영상', '유튜버', '영화', '디자인', '웹툰', '콘텐츠', '애니'],
         majors: ['미디어커뮤니케이션학과', '언론정보학과', '광고홍보학과', '시각디자인학과', '문화콘텐츠학과'],
-        keywords: ['알고리즘과 확증편향', 'OTT 산업과 콘텐츠 전략', '숏폼 미디어의 수용자 심리', '브랜드 스토리텔링 분석']
+        keywords: ['알고리즘과 확증편향', 'OTT 산업과 콘텐츠 전략', '숏폼 미디어의 수용자 심리', '브랜드 스토리텔링 분석'],
+        special: '시각·산업·영상 디자인 및 영화·방송 제작 일부 학과는 실기 비중이 높고, 미디어커뮤니케이션·광고홍보·문화콘텐츠는 비실기(교과·학종) 중심입니다.',
+        topUp: { name: '국내 최상위 언론·미디어 도전', univs: '서울대 언론정보학과 · 연세대 언론홍보영상학부 · 고려대 미디어학부' },
+        bottomSafe: { name: '실무 영상·방송·콘텐츠 특화', univs: '동아방송예술대·서울예대(실기)·계원예대 등 방송/영상 특화 전문대 · 지방 사립대 미디어' },
+        tiers: [
+          { name: '최상위 미디어권 (SKY)', univs: '서울대(언론정보) · 연세대(언론홍보영상) · 고려대(미디어학부)' },
+          { name: '상위권 미디어·광고홍보권', univs: '서강대(지식융합미디어) · 성균관대(미디어커뮤니케이션) · 한양대(미디어커뮤니케이션) · 중앙대(미디어·광고홍보) · 경희대(미디어) · 한국외대(미디어)' },
+          { name: '인서울 중상위 콘텐츠·디자인권', univs: '이화여대(커뮤니케이션·미디어) · 건국대(미디어커뮤니케이션) · 동국대(미디어·광고홍보) · 홍익대(디자인·예술학) · 숙명여대(미디어)' },
+          { name: '인서울·거점 미디어특화권', univs: '국민대(미디어·광고홍보) · 숭실대(언론홍보) · 세종대(미디어) · 단국대(커뮤니케이션) · 인하대(미디어) · 한양대(ERICA·광고홍보) · 부산대·경북대(미디어)' },
+          { name: '서울·수도권 미디어·콘텐츠권', univs: '광운대(미디어커뮤니케이션) · 가톨릭대(미디어기술콘텐츠) · 서울여대(언론영상) · 성신여대(미디어) · 경기대 · 가천대 · 인천대' },
+          { name: '수도권·지방 국립 미디어권', univs: '명지대(디지털미디어) · 상명대 · 수원대 · 한신대 · 충남대 · 전남대 · 강원대 · 충북대(미디어·언론·콘텐츠)' },
+          { name: '지방 사립·실무 방송영상권', univs: '지방 사립대 미디어·광고·영상콘텐츠학과 · 동아방송예술대 등 방송·영상·웹툰 특화 전문대' }
+        ]
       },
       edu: {
         label: '교육·교사·사범',
-        match: ['교사', '선생님', '교육', '사범', '교대', '초등', '국어교육', '영어교육', '수학교육', '역사교육', '유아교육'],
+        match: ['교사', '선생님', '교육', '사범', '교대', '초등', '국어교육', '영어교육', '수학교육', '역사교육', '유아교육', '특수교육'],
         majors: ['초등교육과(교대)', '교육학과', '국어/영어/수학교육과', '유아교육과', '특수교육과'],
-        keywords: ['에듀테크·AI 맞춤 교육', '학습 격차 해소 방안', '멘토링·또래 학습 사례', '교육 과정과 평가 방식 탐구']
+        keywords: ['에듀테크·AI 맞춤 교육', '학습 격차 해소 방안', '멘토링·또래 학습 사례', '교육 과정과 평가 방식 탐구'],
+        topUp: { name: '국내 최상위 사범·교대 도전', univs: '서울대 사범대학 · 서울교대 · 연세대 교육학부 · 고려대 사범대학' },
+        bottomSafe: { name: '유아·보육·특수교육 실무권', univs: '지방 사립대 사범·유아교육·특수교육과 · 수도권/지방 전문대 유아교육과(교원자격 취득)' },
+        tiers: [
+          { name: '최상위 사범대·서울교대권', univs: '서울대(사범대) · 연세대(교육학부) · 고려대(사범대) · 서울교대 · 한국교원대(초등·중등)' },
+          { name: '상위권 사범대·경인교대권', univs: '이화여대(초등·사범대) · 성균관대(사범대) · 한양대(사범대) · 중앙대(사범대) · 경인교대' },
+          { name: '인서울 사범대·주요 지방교대권', univs: '동국대(사범대) · 건국대(사범대) · 홍익대(사범대) · 춘천교대 · 청주교대 · 공주교대 · 부산교대 · 대구교대' },
+          { name: '수도권 사범·지거국 사범대권', univs: '단국대(사범대·특수교육) · 인하대(사범대) · 성신여대(사범대) · 부산대·경북대(사범대) · 전주·광주·진주교대' },
+          { name: '지방 거점·국립 사범대권', univs: '인천대(사범대) · 충남대(사범대) · 전남대(사범대) · 충북대(사범대) · 강원대(사범대) · 제주대(초등·사범)' },
+          { name: '수도권·지방 국립/사립 사범권', univs: '공주대(사범대) · 한국외대(사범) · 상명대(사범) · 강남대(초등특수·유아) · 경상국립대·전북대(사범대)' },
+          { name: '지방 사립 사범·유아교육권', univs: '목원대·서원대·대구대(특수·사범) 등 지방 사범계열 · 수도권/지방 전문대 유아교육과' }
+        ]
       },
       law: {
         label: '법·행정·공무원',
-        match: ['법', '변호사', '검사', '판사', '경찰', '공무원', '행정', '외교', '정치', '국제', '로스쿨'],
+        match: ['법', '변호사', '검사', '판사', '경찰', '공무원', '행정', '외교', '정치', '국제', '로스쿨', '검찰'],
         majors: ['행정학과', '정치외교학과', '법학과', '경찰행정학과', '국제학부'],
-        keywords: ['AI 저작권·디지털 법제', '지방소멸과 공공정책', '헌법상 기본권 충돌 사례', '국제 분쟁과 외교 협상']
-      },
-      psych: {
-        label: '심리·상담·사회복지',
-        match: ['심리', '상담', '사회복지', '복지', '사회학', '인간', '청소년', '아동'],
-        majors: ['심리학과', '상담심리학과', '사회복지학과', '사회학과', '아동청소년학과'],
-        keywords: ['청소년 SNS 중독과 자존감', '인지편향과 의사결정 실험', '사회적 약자 복지 사각지대', '스트레스 대처 기제 분석']
-      },
-      human: {
-        label: '인문·어문·역사',
-        match: ['인문', '국문', '영문', '영어', '일본어', '중국어', '통역', '번역', '역사', '사학', '철학', '작가', '문학'],
-        majors: ['국어국문학과', '영어영문학과', '사학과', '철학과', '통번역학과'],
-        keywords: ['시대별 문학 작품 비교', '사료 비판과 역사 해석', '번역에서의 문화적 맥락', '현대 사회의 윤리적 딜레마']
-      },
-      sport: {
-        label: '체육·스포츠',
-        match: ['체육', '스포츠', '볼링', '축구', '야구', '농구', '트레이너', '재활', '운동', '선수', '체대', '코치'],
-        majors: ['체육교육과', '스포츠과학과', '스포츠산업·마케팅학과', '운동재활복지학과', '사회체육학과'],
-        keywords: ['스포츠 생체역학·동작 분석', '운동 손상 예방과 테이핑', '데이터 기반 경기력 분석', '스포츠 마케팅과 팬덤 산업'],
-        special: '체육·예체능 계열은 내신뿐만 아니라 실기 비중이 높은 대학과 비실기(학생부종합·스포츠산업 등) 전형이 나뉩니다. 지원 희망 대학의 실기 반영 여부를 꼭 먼저 확인하세요.'
-      },
-      sci: {
-        label: '자연과학·수학·물리',
-        match: ['수학', '물리', '화학', '지구과학', '천문', '우주과학', '통계', '과학자', '연구원'],
-        majors: ['수학과', '통계학과', '물리학과', '화학과', '천문우주학과'],
-        keywords: ['미적분·확률의 실생활 모델링', '양자역학 기초 개념 탐구', '반응속도·촉매 실험 설계', '기후 변화 데이터 통계 분석']
-      }
-    };
-
-    function escapeHtml(s) {
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    function initChips() {
-      const wrap = document.getElementById('chip-wrap');
-      wrap.innerHTML = '';
-      Object.entries(CAREERS).forEach(([key, cfg]) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chip' + (selectedCareerKey === key ? ' active' : '');
-        btn.textContent = cfg.label;
-        btn.onclick = () => {
-          selectedCareerKey = key;
-          document.getElementById('career-input').value = '';
-          updateChipActive();
-          diagnose();
-        };
-        wrap.appendChild(btn);
-      });
-    }
-
-    function updateChipActive() {
-      const buttons = document.querySelectorAll('#chip-wrap .chip');
-      const keys = Object.keys(CAREERS);
-      buttons.forEach((b, i) => {
-        b.classList.toggle('active', keys[i] === selectedCareerKey);
-      });
-    }
-
-    function onCareerTextInput() {
-      const val = document.getElementById('career-input').value.trim().toLowerCase();
-      if (!val) return;
-      for (const [key, cfg] of Object.entries(CAREERS)) {
-        if (cfg.match.some(m => val.includes(m))) {
-          selectedCareerKey = key;
-          updateChipActive();
-          break;
-        }
-      }
-    }
-
-    function setSystem(sys) {
-      currentSystem = sys;
-      document.getElementById('sys-9').classList.toggle('active', sys === 9);
-      document.getElementById('sys-5').classList.toggle('active', sys === 5);
-
-      const input = document.getElementById('gpa-input');
-      const slider = document.getElementById('gpa-slider');
-      const maxVal = sys === 9 ? 9.0 : 5.0;
-
-      input.max = maxVal;
-      slider.max = maxVal;
-      document.getElementById('gpa-range-hint').textContent = `1.00 ~ ${maxVal.toFixed(2)} 사이 입력`;
-
-      let cur = parseFloat(input.value) || 2.0;
-      if (cur > maxVal) cur = maxVal;
-      if (cur < 1) cur = 1;
-      input.value = cur.toFixed(2);
-      slider.value = cur.toFixed(2);
-      diagnose();
-    }
-
-    function setTrackType(type) {
-      currentTrackType = type;
-      document.getElementById('type-gyogwa').classList.toggle('active', type === 'gyogwa');
-      document.getElementById('type-jonghap').classList.toggle('active', type === 'jonghap');
-      diagnose();
-    }
-
-    function syncFromInput() {
-      const input = document.getElementById('gpa-input');
-      const slider = document.getElementById('gpa-slider');
-      const maxVal = currentSystem === 9 ? 9 : 5;
-      let v = parseFloat(input.value);
-      if (!isNaN(v)) {
-        if (v < 1) v = 1;
-        if (v > maxVal) v = maxVal;
-        slider.value = v;
-        diagnose();
-      }
-    }
-
-    function syncFromSlider() {
-      const input = document.getElementById('gpa-input');
-      const slider = document.getElementById('gpa-slider');
-      input.value = parseFloat(slider.value).toFixed(2);
-      diagnose();
-    }
-
-    // 5등급제 -> 9등급제 대략적 백분위 환산
-    function toNineScale(gpa, sys) {
-      if (sys === 9) return gpa;
-      // 1.0->1.0, 1.5->2.1, 2.0->3.2, 2.5->4.1, 3.0->5.0, 4.0->6.8, 5.0->8.5
-      if (gpa <= 2.0) return 1.0 + (gpa - 1.0) * 2.2;
-      if (gpa <= 3.0) return 3.2 + (gpa - 2.0) * 1.8;
-      if (gpa <= 4.0) return 5.0 + (gpa - 3.0) * 1.8;
-      return Math.min(9.0, 6.8 + (gpa - 4.0) * 1.7);
-    }
-
-    function getTierIndex(effectiveGpa) {
-      if (effectiveGpa <= 1.45) return 0;
-      if (effectiveGpa <= 1.95) return 1;
-      if (effectiveGpa <= 2.55) return 2;
-      if (effectiveGpa <= 3.25) return 3;
-      if (effectiveGpa <= 4.05) return 4;
-      if (effectiveGpa <= 5.05) return 5;
-      return 6;
-    }
-
-    function diagnose() {
-      const rawVal = parseFloat(document.getElementById('gpa-input').value);
-      const maxVal = currentSystem === 9 ? 9.0 : 5.0;
-      if (isNaN(rawVal) || rawVal < 1 || rawVal > maxVal) return;
-
-      const customCareer = document.getElementById('career-input').value.trim();
-      const careerObj = CAREERS[selectedCareerKey];
-
-      let eq9 = toNineScale(rawVal, currentSystem);
-      // 학종 선택 시 생기부 우수 가정 0.3등급 보정(참고용)
-      const effectiveGpa = currentTrackType === 'jonghap' ? Math.max(1.0, eq9 - 0.3) : eq9;
-
-      const fitIdx = getTierIndex(effectiveGpa);
-      const upIdx = Math.max(0, fitIdx - 1);
-      const safeIdx = Math.min(TIERS.length - 1, fitIdx + 1);
-
-      const displayCareer = customCareer ? customCareer : careerObj.label;
-      document.getElementById('res-title').textContent = `내신 ${rawVal.toFixed(2)}등급 · ${displayCareer} 예상 라인`;
-
-      const sysText = currentSystem === 9
-        ? '9등급제 기준'
-        : `5등급제 기준 (9등급제 약 ${eq9.toFixed(1)}등급대 환산)`;
-      const trackText = currentTrackType === 'jonghap' ? '학생부종합 (세특 우수 가정)' : '학생부교과 기준';
-      document.getElementById('res-meta').innerHTML = `<strong>${sysText}</strong> · ${trackText}`;
-
-      // 상향 / 적정 / 안정 채우기
-      if (fitIdx === 0) {
-        document.getElementById('up-name').textContent = '최상위권 인기학과 도전';
-        document.getElementById('up-univs').textContent = '서울대 최상위 학과 · 의예과(메이저) · 치의/한의/약학(수도권)';
-      } else {
-        document.getElementById('up-name').textContent = TIERS[upIdx].name;
-        document.getElementById('up-univs').textContent = TIERS[upIdx].univs;
-      }
-
-      document.getElementById('fit-name').textContent = TIERS[fitIdx].name;
-      document.getElementById('fit-univs').textContent = TIERS[fitIdx].univs;
-
-      if (fitIdx === TIERS.length - 1) {
-        document.getElementById('safe-name').textContent = '안정·취업 특화 학과';
-        document.getElementById('safe-univs').textContent = '지역 우수 전문대 보건·IT·공업계열 · 계약학과 · 지역 사립대';
-      } else {
-        document.getElementById('safe-name').textContent = TIERS[safeIdx].name;
-        document.getElementById('safe-univs').textContent = TIERS[safeIdx].univs;
-      }
-
-      // 특수 계열 안내 (의치한약수, 체육 등)
-      const noteEl = document.getElementById('special-note');
-      if (careerObj.special) {
-        noteEl.textContent = '💡 ' + careerObj.special;
-        noteEl.classList.add('show');
-      } else {
-        noteEl.classList.remove('show');
-      }
-
-      // 추천 학과 & 세특 키워드
-      document.getElementById('rec-major-title').textContent = `'${displayCareer}' 관련 추천 학과`;
-      document.getElementById('rec-majors').innerHTML = careerObj.majors
-        .map(m => `<span class="tag-item">${escapeHtml(m)}</span>`).join('');
-      document.getElementById('rec-keywords').innerHTML = careerObj.keywords
-        .map(k => `<span class="tag-item"># ${escapeHtml(k)}</span>`).join('');
-    }
-
-    function checkSavedGrade() {
-      try {
-        const raw = localStorage.getItem(GRADE_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.data) return;
-
-        let allW = 0, allC = 0;
-        const sys = parsed.system === 5 ? 5 : 9;
-        Object.values(parsed.data).forEach(rows => {
-          rows.forEach(r => {
-            const c = parseFloat(r.credit);
-            const g = parseInt(r.grade, 10);
-            if (!isNaN(c) && c > 0 && !isNaN(g) && g >= 1 && g <= sys) {
-              allW += c * g;
-              allC += c;
-            }
-          });
-        });
-
-        if (allC > 0) {
-          const avg = allW / allC;
-          savedGpaInfo = { avg, sys };
-          document.getElementById('sync-text').innerHTML =
-            `내신 계산기에 저장된 <strong>${sys}등급제 평균 ${avg.toFixed(2)}등급</strong>을 발견했습니다.`;
-          document.getElementById('sync-banner').classList.add('show');
-        }
-      } catch (e) {}
-    }
-
-    function applySavedGpa() {
-      if (!savedGpaInfo) return;
-      setSystem(savedGpaInfo.sys);
-      document.getElementById('gpa-input').value = savedGpaInfo.avg.toFixed(2);
-      document.getElementById('gpa-slider').value = savedGpaInfo.avg.toFixed(2);
-      diagnose();
-      showToast('내신 계산기 평균 등급을 불러왔습니다');
-    }
-
-    function copyDiagnosis() {
-      const title = document.getElementById('res-title').textContent;
-      const up = document.getElementById('up-name').textContent;
-      const fit = document.getElementById('fit-name').textContent;
-      const safe = document.getElementById('safe-name').textContent;
-
-      const text = [
-        `[${title}]`,
-        `• 상향 도전: ${up}`,
-        `• 적정 목표: ${fit}`,
-        `• 안정 지원: ${safe}`,
-        `※ 참고용 가이드이며 정확한 합격 예측이 아닙니다.`,
-        `👉 https://neis-byte.vercel.app/univ.html`
-      ].join('\n');
-
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('진단 결과가 복사되었습니다');
-      }).catch(() => {
-        showToast('복사에 실패했습니다');
-      });
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    initChips();
-    checkSavedGrade();
-    diagnose();
-  </script>
-</body>
-</html>
+        keywords: ['AI 저작권·디지털 법제', '지방소멸과 공공정책', '헌법상 기본권 충돌 사례', '국제 분쟁과 외교 협상'],
+        topUp: { name: '국내 최상위 법·행정·외교 도전', univs: '서울대 정치외교학부 · 연세대 행정/정외과 · 고려대 행정/정외과 · 경찰대학(별도 시험)' },
+        bottomSafe: { name: '경찰·공무원 실무 특화권', univs: '지방 사립대 경찰행정·법학과 · 수도권/지방 전문대 경찰행정·행정실무과' },
+        tiers: [
+          { name: '최상위 정외·행정권 (SKY)', univs: '서울대(정치외교) · 연세대(행정·정외) · 고려대(행정·정외·자유전공)' },
+          { name: '상위권 로스쿨·고시 강자권', univs: '성균관대(글로벌리더·행정) · 한양대(정책·행정) · 서강대(정외) · 중앙대(공공인재) · 경희대(행정·정외) · 서울시립대(행정·도시행정) · 한국외대(LD·행정)' },
+          { name: '인서울 중상위 법·경찰행정권', univs: '동국대(경찰행정·법학) · 건국대(행정·정외) · 이화여대(행정·정외) · 숙명여대(법학·행정) · 홍익대(법학)' },
+          { name: '인서울·거점국립 법·행정권', univs: '국민대(법학·행정) · 숭실대(법학·행정) · 세종대(행정) · 단국대(법학·행정) · 인하대(행정·정외) · 부산대·경북대(행정·정외)' },
+          { name: '서울·수도권 경찰·행정권', univs: '경기대(경찰행정) · 가천대(법학·경찰행정) · 광운대(법학·행정) · 명지대(법학·행정) · 인천대(행정) · 충남대·전남대(행정·정외)' },
+          { name: '수도권·지방 국립 법·행정권', univs: '용인대(경찰행정) · 수원대 · 강남대 · 한신대 · 충북대 · 강원대 · 전북대(행정·정외·법학)' },
+          { name: '지방 사립·실무 경찰행정권', univs: '지방 사립대 경찰행정·법학·공공행정학과 · 수도권/지방 전문대 경찰

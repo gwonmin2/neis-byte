@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>나이스(NEIS) 바이트 계산기 &amp; 중복어 분석기 | 생기부·자소서 글자수</title>
+<meta name="description" content="생기부 세특·자율·동아리·진로·행특의 나이스(NEIS) 바이트와 글자수를 실시간으로 계산하고 반복 단어를 찾아주는 무료 도구입니다. 설치 없이 브라우저에서 바로 사용하세요.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="나이스 바이트 계산기">
+<meta property="og:title" content="나이스(NEIS) 바이트 계산기 &amp; 중복어 분석기">
+<meta property="og:description" content="생기부 바이트·글자수 실시간 계산, 영역별 제한 확인, 중복 단어 분석까지 한 번에.">
+<meta name="twitter:card" content="summary">
+<!-- 배포 후 실제 주소로 바꾸고 주석을 해제하세요.
+<link rel="canonical" href="https://example.com/">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/og-image.png">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EB%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#ffffff; --soft:#f7f8fa; --soft-2:#f2f4f6; --line:#e8ebef;
+    --text:#191f28; --sub:#4e5968; --muted:#6b7684;
+    --blue:#3182f6; --blue-dark:#1b64da; --blue-soft:#eef5ff;
+    --red:#e5303f; --red-soft:#fff0f1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--text);line-height:1.6;
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic","Noto Sans KR",sans-serif;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid rgba(49,130,246,.45);outline-offset:2px}
+  [hidden]{display:none!important}
+  .wrap{width:100%;max-width:792px;margin:0 auto;padding:0 16px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* 상·하단 여백 (필요할 때 이 안에 요소를 넣으면 됩니다) */
+  .space-top{min-height:104px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+  .space-bottom{min-height:140px;display:flex;justify-content:center;align-items:center;overflow:hidden;margin-top:16px}
+
+  header{text-align:center;padding-bottom:28px}
+  h1{font-size:30px;line-height:1.35;letter-spacing:-.03em;font-weight:800}
+  h1 span{color:var(--blue)}
+  header p{margin-top:10px;color:var(--muted);font-size:15px}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 4px 24px rgba(25,31,40,.05)}
+  .card + .card{margin-top:16px}
+
+  .row-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .label{font-size:14px;font-weight:700;color:var(--sub)}
+  .segment{display:inline-flex;background:var(--soft-2);border-radius:10px;padding:3px}
+  .segment button{border:0;background:transparent;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+  .segment button[aria-pressed="true"]{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+  .presets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;line-height:1.35;transition:background .15s,border-color .15s}
+  .preset:hover{background:var(--soft)}
+  .preset b{display:block;font-size:14px}
+  .preset small{display:block;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .preset[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--blue)}
+  .preset[aria-pressed="true"] b,.preset[aria-pressed="true"] small{color:var(--blue-dark)}
+
+  .custom{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--sub)}
+  .custom input{width:130px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;text-align:right}
+
+  .meter{margin:24px 0 14px}
+  .meter-top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap}
+  .count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:17px;font-weight:600}
+  .count strong{font-size:38px;line-height:1.1;color:var(--text);letter-spacing:-.02em;margin-right:4px}
+  .status{font-size:14px;font-weight:700;color:var(--blue-dark);font-variant-numeric:tabular-nums}
+  .bar{height:10px;background:var(--soft-2);border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .2s ease,background .2s}
+  .over .count,.over .count strong,.over .status{color:var(--red)}
+  .over .bar{background:var(--red-soft)}
+  .over .bar i{background:var(--red)}
+
+  textarea{
+    display:block;width:100%;height:340px;min-height:200px;resize:vertical;
+    border:1px solid var(--line);border-radius:14px;padding:16px;
+    font-size:16px;line-height:1.75;background:#fff;word-break:break-all;
+  }
+  textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.15)}
+  textarea::placeholder{color:#8b95a1}
+  .over textarea{border-color:var(--red)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stat{background:var(--soft);border-radius:12px;padding:12px 8px;text-align:center}
+  .stat span{display:block;font-size:12px;color:var(--muted)}
+  .stat b{font-size:18px;font-variant-numeric:tabular-nums}
+
+  .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .saved{font-size:13px;color:var(--muted)}
+  .buttons{display:flex;gap:8px;margin-left:auto}
+  .btn{border:0;border-radius:12px;padding:11px 20px;font-size:15px;font-weight:700}
+  .btn-ghost{background:var(--soft-2);color:var(--sub)}
+  .btn-ghost:hover{background:var(--red-soft);color:var(--red)}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+
+  h2{font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+  .desc{font-size:13px;color:var(--muted)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;list-style:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);color:var(--blue-dark);border-radius:99px;padding:6px 8px 6px 14px;font-size:14px;font-weight:700}
+  .badge em{font-style:normal;font-size:12px;background:#fff;border-radius:99px;padding:1px 8px;font-variant-numeric:tabular-nums}
+  .empty{margin-top:14px;background:var(--soft);border-radius:12px;padding:16px;text-align:center;font-size:14px;color:var(--muted)}
+
+  .guide{margin-top:40px}
+  .guide .card p{font-size:14px;color:var(--sub)}
+  .table-scroll{overflow-x:auto;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  thead th{background:var(--soft);font-size:13px;color:var(--sub)}
+  tbody th{font-weight:600}
+  td{font-variant-numeric:tabular-nums}
+  details{border-bottom:1px solid var(--line)}
+  details:last-of-type{border-bottom:0}
+  summary{list-style:none;cursor:pointer;padding:14px 28px 14px 0;font-size:15px;font-weight:700;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:var(--muted)}
+  details[open] summary::after{content:"−"}
+  details p{padding:0 0 16px}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 32px;text-align:center;font-size:12px;color:var(--muted)}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    background:#191f28;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;
+    width:max-content;max-width:calc(100% - 32px);text-align:center;
+    opacity:0;visibility:hidden;transition:all .2s;z-index:10;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  @media (max-width:600px){
+    .space-top{min-height:72px}
+    .space-bottom{min-height:120px}
+    h1{font-size:24px}
+    h1 span{display:block}
+    header p{font-size:14px}
+    .card{padding:18px 16px;border-radius:16px}
+    .presets{grid-template-columns:repeat(3,1fr)}
+    .count strong{font-size:32px}
+    textarea{height:300px;padding:14px}
+    .buttons{width:100%}
+    .btn{flex:1;padding:13px 12px}
+    th,td{padding:9px 6px;font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="space-top" id="space-top"></div>
+
+  <header>
+    <h1>나이스 바이트 계산기 <span>&amp; 중복어 분석기</span></h1>
+    <p>생기부와 자소서의 분량을 입력하는 즉시 확인하세요.</p>
+  </header>
+
+  <main>
+    <noscript><p class="empty">계산기를 사용하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+
+    <section class="card" id="tool" aria-label="바이트 계산기">
+      <div class="row-head">
+        <span class="label">작성 영역</span>
+        <div class="segment" role="group" aria-label="글자수 기준">
+          <button type="button" data-basis="new" aria-pressed="true">2026 개정</button>
+          <button type="button" data-basis="old" aria-pressed="false">개정 전</button>
+        </div>
+      </div>
+
+      <div class="presets" role="group" aria-label="영역별 제한 바이트">
+        <button type="button" class="preset" data-preset="setuk"><b>세특</b><small></small></button>
+        <button type="button" class="preset" data-preset="auto"><b>자율</b><small></small></button>
+        <button type="button" class="preset" data-preset="club"><b>동아리</b><small></small></button>
+        <button type="button" class="preset" data-preset="career"><b>진로</b><small></small></button>
+        <button type="button" class="preset" data-preset="behavior"><b>행특</b><small></small></button>
+        <button type="button" class="preset" data-preset="custom"><b>직접 입력</b><small></small></button>
+      </div>
+
+      <div class="custom" id="customBox" hidden>
+        <label for="customLimit">제한 바이트</label>
+        <input type="number" id="customLimit" min="1" max="100000" step="1" inputmode="numeric">
+        <span>B</span>
+      </div>
+
+      <div class="meter">
+        <div class="meter-top">
+          <div class="count"><strong id="bytes">0</strong>/ <span id="limit">1,500</span> byte</div>
+          <div class="status" id="status" aria-live="polite"></div>
+        </div>
+        <div class="bar" id="bar" role="progressbar" aria-label="바이트 사용량" aria-valuemin="0">
+          <i id="fill"></i>
+        </div>
+      </div>
+
+      <label for="text" class="sr-only">본문 입력</label>
+      <textarea id="text" placeholder="여기에 생기부 또는 자기소개서 내용을 입력하거나 붙여 넣으세요." spellcheck="false"></textarea>
+
+      <div class="stats">
+        <div class="stat"><span>공백 포함</span><b id="withSpace">0자</b></div>
+        <div class="stat"><span>공백 제외</span><b id="noSpace">0자</b></div>
+        <div class="stat"><span>줄바꿈</span><b id="lines">0회</b></div>
+      </div>
+
+      <div class="actions">
+        <span class="saved" id="saved">작성한 글은 이 브라우저에 자동 저장됩니다.</span>
+        <div class="buttons">
+          <button type="button" class="btn btn-ghost" id="clearBtn">전체 삭제</button>
+          <button type="button" class="btn btn-primary" id="copyBtn">전체 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="dupTitle">
+      <h2 id="dupTitle">중복 단어 체크</h2>
+      <p class="desc">3회 이상 반복된 2글자 이상 단어입니다. 조사·어미는 간이 방식으로 묶습니다.</p>
+      <ul class="badges" id="badges"></ul>
+      <p class="empty" id="dupEmpty">반복 사용된 단어가 아직 없어요.</p>
+    </section>
+
+    <div class="guide">
+      <section class="card" aria-labelledby="ruleTitle">
+        <h2 id="ruleTitle">나이스 바이트 계산 기준 안내</h2>
+        <p>학교생활기록부를 입력하는 나이스(NEIS)는 분량을 바이트(Byte) 단위로 관리합니다. 같은 글자수라도 한글, 영문, 공백의 비율에 따라 바이트가 달라집니다. 이 계산기의 기준은 다음과 같습니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">문자 종류</th><th scope="col">바이트</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">한글·한자 등 비ASCII 문자</th><td>3B</td></tr>
+              <tr><th scope="row">영문·숫자·공백·특수문자(ASCII)</th><td>1B</td></tr>
+              <tr><th scope="row">줄바꿈(Enter)</th><td>2B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>예를 들어 ‘탐구 AI’는 한글 6B, 공백 1B, 영문 2B를 더해 9B입니다. 2026학년도 기재요령에는 Enter가 1Byte로 안내되어 있으나, 이 계산기는 여유를 두어 2B로 셉니다. 최종 분량은 반드시 나이스 입력 화면에서 확인하세요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tableTitle">
+        <h2 id="tableTitle">생기부 영역별 최대 바이트 표</h2>
+        <p>고등학교 기준이며, 글자수는 한글 1자를 3B로 환산한 값입니다.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">영역</th><th scope="col">2026 개정</th><th scope="col">개정 전</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">세특(과목별·개인별)</th><td>500자<br>1,500B</td><td>500자<br>1,500B</td></tr>
+              <tr><th scope="row">자율·자치활동</th><td>500자<br>1,500B</td><td>500자<br>1,500B</td></tr>
+              <tr><th scope="row">동아리활동</th><td>500자<br>1,500B</td><td>500자<br>1,500B</td></tr>
+              <tr><th scope="row">진로활동</th><td>500자<br>1,500B</td><td>700자<br>2,100B</td></tr>
+              <tr><th scope="row">행동특성 및 종합의견</th><td>300자<br>900B</td><td>500자<br>1,500B</td></tr>
+              <tr><th scope="row">봉사활동실적 활동내용</th><td>50자<br>150B</td><td>250자<br>750B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>2022 개정 교육과정 적용 학년의 공통과목 세특은 1·2학기를 합산해 500자 이내입니다. 학교급·학년·학년도에 따라 기준이 다를 수 있으므로 해당 연도 기재요령과 학교 안내를 함께 확인하세요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">자주 묻는 질문(FAQ)</h2>
+        <details>
+          <summary>입력한 글이 서버에 저장되나요?</summary>
+          <p>이 계산기는 입력한 글을 서버로 보내지 않습니다. 새로고침에 대비해 사용 중인 브라우저에만 임시 저장합니다. 학교나 PC방 같은 공용 컴퓨터에서는 사용을 마친 뒤 꼭 ‘전체 삭제’를 눌러 주세요.</p>
+        </details>
+        <details>
+          <summary>나이스에서 보이는 바이트와 왜 다른가요?</summary>
+          <p>줄바꿈 처리 방식이나 보이지 않는 특수 공백 때문에 차이가 날 수 있습니다. 둥근 따옴표(“ ”)와 가운뎃점(·)은 ASCII가 아니어서 3B로 계산됩니다. 제한에 가깝게 작성했다면 나이스 화면에서 다시 확인하세요.</p>
+        </details>
+        <details>
+          <summary>자기소개서 글자수도 셀 수 있나요?</summary>
+          <p>가능합니다. 바이트 제한이 있다면 ‘직접 입력’에 값을 넣고, 글자수 제한이라면 공백 포함·제외 수치를 확인하세요. 일반 대학 수시의 자기소개서는 2024학년도부터 폐지되었으며, 고입·편입·취업용 등은 제출처마다 계산 방식이 다를 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>중복 단어는 어떻게 찾나요?</summary>
+          <p>2글자 이상의 단어가 3회 이상 나오면 표시합니다. ‘탐구를’, ‘탐구에’, ‘탐구하는’처럼 조사·어미가 붙은 형태는 ‘탐구’로 묶습니다. 형태소 분석기가 아닌 간이 방식이므로 문장을 다듬을 때 참고용으로 활용하세요.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <div class="space-bottom" id="space-bottom"></div>
+
+  <footer>
+    교육부·나이스(NEIS)와 관련 없는 비공식 도구이며, 계산 결과는 참고용입니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'neis-byte-calculator:v1';
+  var NEWLINE_BYTES = 2; // 줄바꿈 1회당 바이트
+
+  var LIMITS = {
+    'new': { setuk: 1500, auto: 1500, club: 1500, career: 1500, behavior: 900 },
+    'old': { setuk: 1500, auto: 1500, club: 1500, career: 2100, behavior: 1500 }
+  };
+
+  // 중복어 묶음에 쓰는 조사·어미
+  var SUFFIXES = (
+    '으로서 으로써 에서는 에게서 이라는 으로는 에서의 으로의 까지 부터 에서 에게 으로 처럼 보다 마다 이나 라는 에는 와의 과의 로서 로써 로의 로는 ' +
+    '은 는 이 가 을 를 의 에 와 과 도 로 만 ' +
+    '하였으며 하였고 하였음 하였다 하였던 했으며 했고 했음 했던 하면서 하여 하며 하고 하는 하기 하게 해서 함 한 할 해 ' +
+    '되었음 되었고 되어 되며 되고 되는 됨 된 될 적으로 적인 적'
+  ).split(' ');
+
+  // 한 가지 형태로만 반복돼도 떼어낼 수 있는 조사·어미 (긴 것부터)
+  var SAFE_SUFFIXES = (
+    '하였으며 에서는 에게서 에서의 으로서 으로써 으로는 으로의 하였고 하였음 하였다 했으며 ' +
+    '에서 에게 으로 까지 부터 했고 했음 하며 하여 하고 을 를 함'
+  ).split(' ').sort(function (a, b) { return b.length - a.length; });
+
+  function stripSafe(word) {
+    for (var i = 0; i < SAFE_SUFFIXES.length; i++) {
+      var suf = SAFE_SUFFIXES[i];
+      if (word.length - suf.length >= 2 && word.endsWith(suf)) return word.slice(0, -suf.length);
+    }
+    return word;
+  }
+
+  function $(id) { return document.getElementById(id); }
+  var textEl = $('text'), customEl = $('customLimit'), toolEl = $('tool');
+  var presetBtns = document.querySelectorAll('[data-preset]');
+  var basisBtns = document.querySelectorAll('[data-basis]');
+
+  var state = { text: '', preset: 'setuk', basis: 'new', custom: 1500 };
+
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+
+  // 줄바꿈 형식 통일 + 자모가 분리된 한글(NFD) 결합
+  function normalize(s) {
+    s = s.replace(/\r\n?/g, '\n');
+    return s.normalize ? s.normalize('NFC') : s;
+  }
+
+  function analyze(raw) {
+    var s = normalize(raw);
+    var bytes = 0, chars = 0, noSpace = 0, lines = 0;
+    Array.from(s).forEach(function (ch) {
+      chars++;
+      if (ch === '\n') { bytes += NEWLINE_BYTES; lines++; }
+      else { bytes += ch.codePointAt(0) <= 0x7F ? 1 : 3; }
+      if (!/\s/.test(ch)) noSpace++;
+    });
+    return { bytes: bytes, chars: chars, noSpace: noSpace, lines: lines };
+  }
+
+  function findDuplicates(raw) {
+    var tokens = normalize(raw).match(/[A-Za-z0-9가-힣\u3400-\u9FFF]+/g) || [];
+    var freq = new Map();     // 원형 -> 횟수
+    var display = new Map();  // 원형 -> 처음 나온 표기
+    tokens.forEach(function (token) {
+      var t = stripSafe(token);
+      var key = t.toLowerCase();
+      freq.set(key, (freq.get(key) || 0) + 1);
+      if (!display.has(key)) display.set(key, t);
+    });
+
+    var candidates = new Map(); // 원형 -> 어간 후보
+    var support = new Map();    // 어간 후보 -> 그 어간을 가진 서로 다른 형태 수
+    freq.forEach(function (_, word) {
+      var set = new Set([word]);
+      if (/[가-힣]/.test(word)) {
+        SUFFIXES.forEach(function (suf) {
+          if (word.length - suf.length >= 2 && word.endsWith(suf)) set.add(word.slice(0, -suf.length));
+        });
+      }
+      candidates.set(word, set);
+      set.forEach(function (stem) { support.set(stem, (support.get(stem) || 0) + 1); });
+    });
+
+    var result = new Map();
+    freq.forEach(function (count, word) {
+      // 여러 형태가 공유하는 어간을 우선, 동률이면 긴 쪽(함부로 자르지 않음)
+      var best = word;
+      candidates.get(word).forEach(function (stem) {
+        var diff = support.get(stem) - support.get(best);
+        if (diff > 0 || (diff === 0 && stem.length > best.length)) best = stem;
+      });
+      var item = result.get(best) || { word: display.get(word).slice(0, best.length), count: 0 };
+      item.count += count;
+      result.set(best, item);
+    });
+
+    return Array.from(result.values())
+      .filter(function (d) { return d.word.length >= 2 && d.count >= 3 && !/^\d+$/.test(d.word); })
+      .sort(function (a, b) { return b.count - a.count || a.word.localeCompare(b.word, 'ko'); });
+  }
+
+  function currentLimit() {
+    return state.preset === 'custom' ? state.custom : LIMITS[state.basis][state.preset];
+  }
+
+  function renderControls() {
+    presetBtns.forEach(function (btn) {
+      var id = btn.dataset.preset;
+      var value = id === 'custom' ? state.custom : LIMITS[state.basis][id];
+      btn.setAttribute('aria-pressed', String(id === state.preset));
+      btn.querySelector('small').textContent = fmt(value) + 'B';
+    });
+    basisBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.basis === state.basis));
+    });
+    $('customBox').hidden = state.preset !== 'custom';
+  }
+
+  function renderCount() {
+    var r = analyze(state.text);
+    var limit = currentLimit();
+    var over = r.bytes > limit;
+    var rest = limit - r.bytes;
+
+    $('bytes').textContent = fmt(r.bytes);
+    $('limit').textContent = fmt(limit);
+    $('status').textContent = over
+      ? fmt(-rest) + 'B 초과'
+      : fmt(rest) + 'B 남음 · 한글 약 ' + fmt(Math.floor(rest / 3)) + '자';
+    toolEl.classList.toggle('over', over);
+
+    $('fill').style.width = Math.min(100, r.bytes / limit * 100) + '%';
+    var bar = $('bar');
+    bar.setAttribute('aria-valuemax', limit);
+    bar.setAttribute('aria-valuenow', Math.min(r.bytes, limit));
+    bar.setAttribute('aria-valuetext', fmt(r.bytes) + ' / ' + fmt(limit) + ' 바이트' + (over ? ', 초과' : ''));
+
+    $('withSpace').textContent = fmt(r.chars) + '자';
+    $('noSpace').textContent = fmt(r.noSpace) + '자';
+    $('lines').textContent = fmt(r.lines) + '회';
+  }
+
+  function renderDuplicates() {
+    var list = findDuplicates(state.text);
+    var frag = document.createDocumentFragment();
+    list.forEach(function (d) {
+      var li = document.createElement('li');
+      li.className = 'badge';
+      li.textContent = d.word;
+      var em = document.createElement('em');
+      em.textContent = d.count + '회';
+      li.appendChild(em);
+      frag.appendChild(li);
+    });
+    $('badges').textContent = '';
+    $('badges').appendChild(frag);
+    $('badges').hidden = list.length === 0;
+    $('dupEmpty').hidden = list.length > 0;
+  }
+
+  /* ---------- 임시저장 ---------- */
+  var saveTimer = null;
+
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      var time = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+      $('saved').textContent = '자동 저장됨 · ' + time;
+    } catch (e) {
+      $('saved').textContent = '자동 저장을 사용할 수 없어요. 글을 따로 보관해 주세요.';
+    }
+  }
+
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 300);
+  }
+
+  function flushSave() { if (saveTimer !== null) save(); }
+
+  function load() {
+    try {
+      var data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!data) return;
+      if (typeof data.text === 'string') state.text = data.text;
+      if (data.basis === 'new' || data.basis === 'old') state.basis = data.basis;
+      if (data.preset === 'custom' || LIMITS['new'].hasOwnProperty(data.preset)) state.preset = data.preset;
+      if (Number.isInteger(data.custom) && data.custom >= 1 && data.custom <= 100000) state.custom = data.custom;
+    } catch (e) { /* 저장값이 없거나 읽을 수 없으면 기본값 사용 */ }
+  }
+
+  /* ---------- 토스트·복사 ---------- */
+  var toastTimer = null;
+  function toast(message) {
+    var el = $('toast');
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  function legacyCopy(value) {
+    var temp = document.createElement('textarea');
+    temp.value = value;
+    temp.setAttribute('readonly', '');
+    temp.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(temp);
+    temp.select();
+    temp.setSelectionRange(0, value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(temp);
+    return ok;
+  }
+
+  function copyAll() {
+    if (!state.text) { toast('복사할 내용이 없어요.'); return; }
+    var value = normalize(state.text);
+    var done = function () { toast('전체 내용을 복사했어요.'); };
+    var fallback = function () {
+      if (legacyCopy(value)) done();
+      else toast('복사하지 못했어요. 직접 선택해서 복사해 주세요.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  textEl.addEventListener('input', function () {
+    state.text = textEl.value;
+    renderCount();
+    renderDuplicates();
+    scheduleSave();
+  });
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.preset = btn.dataset.preset;
+      renderControls();
+      renderCount();
+      save();
+      if (state.preset === 'custom') customEl.focus();
+    });
+  });
+
+  basisBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.basis = btn.dataset.basis;
+      renderControls();
+      renderCount();
+      save();
+    });
+  });
+
+  customEl.addEventListener('input', function () {
+    var n = Math.floor(Number(customEl.value));
+    if (n >= 1 && n <= 100000) {
+      state.custom = n;
+      renderControls();
+      renderCount();
+      scheduleSave();
+    }
+  });
+  customEl.addEventListener('change', function () { customEl.value = state.custom; });
+
+  $('copyBtn').addEventListener('click', copyAll);
+
+  $('clearBtn').addEventListener('click', function () {
+    if (!state.text) { toast('삭제할 내용이 없어요.'); return; }
+    if (!window.confirm('작성한 내용을 모두 삭제할까요?\n삭제하면 되돌릴 수 없습니다.')) return;
+    state.text = textEl.value = '';
+    renderCount();
+    renderDuplicates();
+    save();
+    textEl.focus();
+    toast('모두 삭제했어요.');
+  });
+
+  window.addEventListener('pagehide', flushSave);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') flushSave();
+  });
+
+  load();
+  textEl.value = state.text;
+  customEl.value = state.custom;
+  renderControls();
+  renderCount();
+  renderDuplicates();
+})();
+</script>
+</body>
+</html>

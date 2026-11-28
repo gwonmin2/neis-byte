@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내신 등급 계산기 (9등급제·5등급제) | 고등학교 학기별 평균·백분율</title>
+  <meta name="description" content="고등학교 9등급제와 고교학점제 5등급제 내신 평균 등급을 학기별로 실시간 계산하고, 수강자 수와 등수로 예상 등급까지 확인하는 무료 웹 도구입니다.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://neis-byte.vercel.app/grade.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="학생부·내신 도구 모음">
+  <meta property="og:title" content="내신 등급 계산기 (9등급제·5등급제 겸용)">
+  <meta property="og:description" content="학기별 내신 평균 등급 계산과 등수별 예상 등급 확인을 한 번에. 로그인 없이 자동 임시저장.">
+  <meta property="og:url" content="https://neis-byte.vercel.app/grade.html">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EG%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --soft: #f7f8fa;
+      --soft-2: #f2f4f6;
+      --line: #e8ebef;
+      --text: #191f28;
+      --sub: #4e5968;
+      --muted: #6b7684;
+      --blue: #3182f6;
+      --blue-dark: #1b64da;
+      --blue-soft: #eef5ff;
+      --red: #e5030f;
+      --red-soft: #fff0f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--soft);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 네비게이션 */
+    .navbar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sub);
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover {
+      background: var(--soft-2);
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    .hero {
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--sub);
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    /* 9등급제 / 5등급제 전환 스위치 */
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .segment {
+      display: inline-flex;
+      background: var(--soft-2);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .segment button {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .segment button.active {
+      background: var(--bg);
+      color: var(--blue);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 결과 요약 박스 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-box.highlight {
+      background: var(--blue-soft);
+    }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+    .stat-box.highlight .stat-value {
+      color: var(--blue);
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 학기 탭 */
+    .sem-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .sem-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--sub);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sem-btn:hover {
+      background: var(--soft);
+    }
+    .sem-btn.active {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .sem-badge {
+      font-size: 11px;
+      margin-left: 4px;
+      opacity: 0.85;
+    }
+
+    /* 과목 입력 테이블 */
+    .table-header {
+      display: grid;
+      grid-template-columns: 1.8fr 0.9fr 1fr 40px;
+      gap: 10px;
+      padding: 0 4px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .subject-row {
+      display: grid;
+      grid-template-columns: 1.8fr 0.9fr 1fr 40px;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.12);
+    }
+    .del-btn {
+      width: 40px;
+      height: 44px;
+      border: none;
+      background: var(--soft-2);
+      color: var(--muted);
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .del-btn:hover {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* 버튼 모음 */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+    .btn-soft {
+      background: var(--soft-2);
+      color: var(--sub);
+    }
+    .btn-soft:hover {
+      background: #e5e8eb;
+      color: var(--text);
+    }
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .btn-danger:hover {
+      background: #ffe0e3;
+    }
+
+    /* 등수 → 예상 등급 계산기 */
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+    .section-desc {
+      font-size: 14px;
+      color: var(--sub);
+      margin-bottom: 16px;
+    }
+    .rank-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+    .rank-result {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .rank-result-item {
+      font-size: 14px;
+      color: var(--sub);
+    }
+    .rank-result-item strong {
+      font-size: 18px;
+      color: var(--blue);
+      margin-left: 6px;
+    }
+
+    /* 안내 및 표, FAQ */
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 12px 0 8px;
+    }
+    .guide-table th, .guide-table td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .guide-table th {
+      background: var(--soft);
+      font-weight: 700;
+      color: var(--sub);
+    }
+    .formula-box {
+      background: var(--soft);
+      border-left: 4px solid var(--blue);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 12px 0;
+    }
+    .faq-item {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .faq-item:first-of-type {
+      border-top: none;
+    }
+    .faq-q {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 32px;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #191f28;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 22px; }
+      .card { padding: 18px; }
+      .summary-grid { grid-template-columns: 1fr; gap: 8px; }
+      .stat-box { display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 14px 16px; }
+      .stat-value { font-size: 22px; }
+      .table-header { grid-template-columns: 1.4fr 0.75fr 0.95fr 36px; gap: 6px; font-size: 12px; }
+      .subject-row { grid-template-columns: 1.4fr 0.75fr 0.95fr 36px; gap: 6px; }
+      input[type="text"], input[type="number"], select { padding: 0 8px; font-size: 14px; }
+      .del-btn { width: 36px; }
+      .rank-grid { grid-template-columns: 1fr; }
+      .nav-inner { padding: 0 14px; }
+      .brand { font-size: 15px; }
+      .nav-link { font-size: 13px; padding: 6px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>학생부·내신 도구
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">바이트 계산기</a>
+        <a class="nav-link active" href="/grade.html">내신 등급 계산기</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>내신 등급 계산기</h1>
+      <p>9등급제·고교학점제 5등급제 학기별 평균 등급과 전체 내신을 한 번에 계산하세요.</p>
+    </header>
+
+    <!-- 메인 계산기 카드 -->
+    <section class="card">
+      <div class="top-controls">
+        <div class="segment" role="tablist" aria-label="등급제 선택">
+          <button type="button" id="mode-9" class="active" onclick="setSystem(9)">9등급제 (기존)</button>
+          <button type="button" id="mode-5" onclick="setSystem(5)">5등급제 (고교학점제)</button>
+        </div>
+        <span style="font-size:12px; color:var(--muted);">브라우저 자동 임시저장</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-box highlight">
+          <div>
+            <div class="stat-label">전체 누적 평균 등급</div>
+            <div class="stat-sub" id="total-credits">총 0단위 반영</div>
+          </div>
+          <div class="stat-value" id="total-avg">-</div>
+        </div>
+        <div class="stat-box">
+          <div>
+            <div class="stat-label"><span id="cur-sem-label">1학년 1학기</span> 평균</div>
+            <div class="stat-sub" id="sem-credits">0단위 반영</div>
+          </div>
+          <div class="stat-value" id="sem-avg">-</div>
+        </div>
+        <div class="stat-box">
+          <div>
+            <div class="stat-label">현재 적용 기준</div>
+            <div class="stat-sub" id="system-desc">1~9등급 상대평가</div>
+          </div>
+          <div class="stat-value" id="system-label">9등급제</div>
+        </div>
+      </div>
+
+      <!-- 학기 탭 -->
+      <div class="sem-tabs" id="sem-tabs"></div>
+
+      <!-- 과목 입력 표 -->
+      <div class="table-header">
+        <div>과목명</div>
+        <div>단위수(시수)</div>
+        <div>석차등급</div>
+        <div></div>
+      </div>
+      <div class="subject-list" id="subject-list"></div>
+
+      <div class="actions">
+        <div class="btn-group">
+          <button type="button" class="btn btn-soft" onclick="addRow()">+ 과목 추가</button>
+          <button type="button" class="btn btn-danger" onclick="resetCurrentSemester()">현재 학기 초기화</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="copyResult()">결과 텍스트 복사</button>
+      </div>
+    </section>
+
+    <!-- 등수 → 예상 등급 계산기 -->
+    <section class="card">
+      <h2 class="section-title">석차 백분율 → 예상 등급 계산기</h2>
+      <p class="section-desc">과목 수강자 수와 내 등수를 입력하면 상위 백분율과 9등급제·5등급제 예상 등급을 바로 알려드립니다.</p>
+
+      <div class="rank-grid">
+        <div class="field">
+          <label for="total-students">전체 수강자 수 (명)</label>
+          <input type="number" id="total-students" min="1" placeholder="예: 240" oninput="calcRank()">
+        </div>
+        <div class="field">
+          <label for="my-rank">내 등수 (석차)</label>
+          <input type="number" id="my-rank" min="1" placeholder="예: 15" oninput="calcRank()">
+        </div>
+      </div>
+
+      <div class="rank-result" id="rank-result">
+        <div class="rank-result-item">상위 백분율 <strong id="res-percent">-</strong></div>
+        <div class="rank-result-item">9등급제 예상 <strong id="res-grade9">-</strong></div>
+        <div class="rank-result-item">5등급제 예상 <strong id="res-grade5">-</strong></div>
+      </div>
+    </section>
+
+    <!-- SEO & 정보 가이드 섹션 -->
+    <section class="card">
+      <h2 class="section-title">내신 평균 등급 계산 공식 안내</h2>
+      <p class="section-desc">고등학교 내신은 단순 과목 평균이 아니라, 일주일 수업 시수인 <strong>단위수(학점)</strong>를 가중치로 곱한 가중평균으로 계산합니다.</p>
+      <div class="formula-box">
+        내신 평균 등급 = ∑(과목별 단위수 × 석차등급) ÷ ∑(전체 단위수)
+      </div>
+      <p style="font-size:14px; color:var(--sub);">
+        예를 들어 4단위 국어에서 2등급, 2단위 한국사에서 1등급을 받았다면 단순 평균(1.50)이 아니라 <code>(4×2 + 2×1) ÷ (4+2) = 1.67등급</code>이 됩니다. 따라서 대학 입시에서는 단위수가 큰 국어·영어·수학·탐구 주요 과목의 등급 관리가 전체 내신에 가장 큰 영향을 미칩니다.
+      </p>
+
+      <h3 style="font-size:16px; font-weight:800; margin:24px 0 6px;">9등급제 vs 5등급제 등급별 비율 비교표</h3>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>등급</th>
+            <th>9등급제 비율 (누적)</th>
+            <th>5등급제 비율 (누적)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1등급</td><td>4% (0 ~ 4%)</td><td>10% (0 ~ 10%)</td></tr>
+          <tr><td>2등급</td><td>7% (4 ~ 11%)</td><td>24% (10 ~ 34%)</td></tr>
+          <tr><td>3등급</td><td>12% (11 ~ 23%)</td><td>32% (34 ~ 66%)</td></tr>
+          <tr><td>4등급</td><td>17% (23 ~ 40%)</td><td>24% (66 ~ 90%)</td></tr>
+          <tr><td>5등급</td><td>20% (40 ~ 60%)</td><td>10% (90 ~ 100%)</td></tr>
+          <tr><td>6등급</td><td>17% (60 ~ 77%)</td><td>-</td></tr>
+          <tr><td>7등급</td><td>12% (77 ~ 89%)</td><td>-</td></tr>
+          <tr><td>8등급</td><td>7% (89 ~ 96%)</td><td>-</td></tr>
+          <tr><td>9등급</td><td>4% (96 ~ 100%)</td><td>-</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:16px; font-weight:800; margin:24px 0 4px;">자주 묻는 질문 (FAQ)</h3>
+
+      <div class="faq-item">
+        <div class="faq-q">Q1. 진로선택과목(A·B·C)이나 체육·예술 과목도 넣어야 하나요?</div>
+        <div class="faq-a">석차등급이 산출되지 않는 진로선택과목이나 P/F 과목은 일반적인 석차등급 평균 계산에서 제외합니다. 다만 일부 대학은 수시 전형에서 A·B·C 성취도를 자체 기준에 따라 가산점이나 변환등급으로 반영하므로 지원 대학의 모집요강을 함께 확인하는 것이 정확합니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q2. 동석차가 있을 때 예상 등급은 어떻게 정해지나요?</div>
+        <div class="faq-a">학교 내신에서는 동점자가 발생하면 중간석차 방식(자기 등수 + (동석차 인원 - 1) ÷ 2)을 적용해 등급을 산출합니다. 등급 경계선에 걸쳐 있다면 동점자 수에 따라 한 등급 아래로 밀릴 수 있으므로 위 예상 등급 계산기는 참고용으로 활용해 주세요.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q3. 입력한 성적 데이터는 외부 서버에 저장되나요?</div>
+        <div class="faq-a">아니요. 모든 계산은 사용자의 브라우저(기기) 내부에서만 처리되며 외부 서버로 전송되지 않습니다. 브라우저의 로컬 저장소(localStorage)를 사용해 새로고침하거나 창을 닫았다가 다시 열어도 입력한 성적이 그대로 유지됩니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q4. 고교학점제 5등급제는 누구부터 적용되나요?</div>
+        <div class="faq-a">2025학년도 고등학교 입학생부터 전면 도입된 2022 개정 교육과정에 따라 내신 상대평가 체계가 기존 9등급제에서 5등급제(1등급 상위 10%)로 개편되었습니다. 본 계산기 상단 버튼에서 본인에게 맞는 등급제를 선택해 바로 계산할 수 있습니다.</div>
+      </div>
+    </section>
+
+    <footer>
+      © 학생부·내신 도구 모음 · 모든 계산은 브라우저에서 안전하게 처리됩니다.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">복사되었습니다</div>
+
+  <script>
+    const STORAGE_KEY = 'neis_grade_calc_v1';
+    const SEMESTERS = [
+      { id: '1-1', label: '1학년 1학기', short: '1-1' },
+      { id: '1-2', label: '1학년 2학기', short: '1-2' },
+      { id: '2-1', label: '2학년 1학기', short: '2-1' },
+      { id: '2-2', label: '2학년 2학기', short: '2-2' },
+      { id: '3-1', label: '3학년 1학기', short: '3-1' }
+    ];
+
+    function defaultRows() {
+      return [
+        { name: '국어', credit: 4, grade: '' },
+        { name: '영어', credit: 4, grade: '' },
+        { name: '수학', credit: 4, grade: '' },
+        { name: '통합사회', credit: 3, grade: '' },
+        { name: '통합과학', credit: 3, grade: '' }
+      ];
+    }
+
+    function createInitialState() {
+      const data = {};
+      SEMESTERS.forEach(s => {
+        data[s.id] = s.id === '1-1' ? defaultRows() : [
+          { name: '', credit: 4, grade: '' },
+          { name: '', credit: 4, grade: '' },
+          { name: '', credit: 4, grade: '' },
+          { name: '', credit: 3, grade: '' },
+          { name: '', credit: 3, grade: '' }
+        ];
+      });
+      return { system: 9, currentSem: '1-1', data };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.data || !parsed.currentSem) return createInitialState();
+        return parsed;
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function setSystem(sys) {
+      state.system = sys;
+      if (sys === 5) {
+        SEMESTERS.forEach(s => {
+          state.data[s.id].forEach(row => {
+            if (Number(row.grade) > 5) row.grade = '5';
+          });
+        });
+      }
+      saveState();
+      renderAll();
+    }
+
+    function selectSemester(semId) {
+      state.currentSem = semId;
+      saveState();
+      renderAll();
+    }
+
+    function addRow() {
+      state.data[state.currentSem].push({ name: '', credit: 3, grade: '' });
+      saveState();
+      renderTable();
+      updateSummary();
+    }
+
+    function deleteRow(index) {
+      const list = state.data[state.currentSem];
+      if (list.length <= 1) {
+        list[0] = { name: '', credit: 3, grade: '' };
+      } else {
+        list.splice(index, 1);
+      }
+      saveState();
+      renderTable();
+      updateSummary();
+    }
+
+    function resetCurrentSemester() {
+      if (!confirm('현재 선택한 학기의 과목 점수를 모두 초기화할까요?')) return;
+      state.data[state.currentSem] = state.currentSem === '1-1' ? defaultRows() : [
+        { name: '', credit: 4, grade: '' },
+        { name: '', credit: 4, grade: '' },
+        { name: '', credit: 4, grade: '' },
+        { name: '', credit: 3, grade: '' },
+        { name: '', credit: 3, grade: '' }
+      ];
+      saveState();
+      renderAll();
+      showToast('현재 학기가 초기화되었습니다');
+    }
+
+    function calcSemester(rows) {
+      let weightedSum = 0;
+      let totalCredit = 0;
+      rows.forEach(r => {
+        const c = parseFloat(r.credit);
+        const g = parseInt(r.grade, 10);
+        if (!isNaN(c) && c > 0 && !isNaN(g) && g >= 1 && g <= state.system) {
+          weightedSum += c * g;
+          totalCredit += c;
+        }
+      });
+      return {
+        avg: totalCredit > 0 ? weightedSum / totalCredit : null,
+        credits: totalCredit,
+        weightedSum
+      };
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('sem-tabs');
+      wrap.innerHTML = '';
+      SEMESTERS.forEach(s => {
+        const res = calcSemester(state.data[s.id]);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sem-btn' + (state.currentSem === s.id ? ' active' : '');
+        btn.onclick = () => selectSemester(s.id);
+        const badge = res.avg !== null ? ` (${res.avg.toFixed(2)})` : '';
+        btn.innerHTML = `${s.short}<span class="sem-badge">${badge}</span>`;
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderTable() {
+      const wrap = document.getElementById('subject-list');
+      wrap.innerHTML = '';
+      const rows = state.data[state.currentSem];
+
+      rows.forEach((row, idx) => {
+        const div = document.createElement('div');
+        div.className = 'subject-row';
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.placeholder = '과목명 입력';
+        nameInput.value = row.name || '';
+        nameInput.oninput = (e) => {
+          row.name = e.target.value;
+          saveState();
+        };
+
+        const creditInput = document.createElement('input');
+        creditInput.type = 'number';
+        creditInput.min = '1';
+        creditInput.max = '10';
+        creditInput.step = '1';
+        creditInput.placeholder = '단위';
+        creditInput.value = row.credit;
+        creditInput.oninput = (e) => {
+          row.credit = e.target.value;
+          saveState();
+          updateSummary();
+        };
+
+        const gradeSelect = document.createElement('select');
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = '등급 선택';
+        gradeSelect.appendChild(defaultOpt);
+
+        for (let g = 1; g <= state.system; g++) {
+          const opt = document.createElement('option');
+          opt.value = String(g);
+          opt.textContent = g + '등급';
+          if (String(row.grade) === String(g)) opt.selected = true;
+          gradeSelect.appendChild(opt);
+        }
+        gradeSelect.onchange = (e) => {
+          row.grade = e.target.value;
+          saveState();
+          updateSummary();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'del-btn';
+        delBtn.title = '과목 삭제';
+        delBtn.textContent = '×';
+        delBtn.onclick = () => deleteRow(idx);
+
+        div.appendChild(nameInput);
+        div.appendChild(creditInput);
+        div.appendChild(gradeSelect);
+        div.appendChild(delBtn);
+        wrap.appendChild(div);
+      });
+    }
+
+    function updateSummary() {
+      document.getElementById('mode-9').classList.toggle('active', state.system === 9);
+      document.getElementById('mode-5').classList.toggle('active', state.system === 5);
+      document.getElementById('system-label').textContent = state.system + '등급제';
+      document.getElementById('system-desc').textContent = state.system === 9 ? '1~9등급 상대평가' : '1~5등급 고교학점제';
+
+      const curSemObj = SEMESTERS.find(s => s.id === state.currentSem);
+      document.getElementById('cur-sem-label').textContent = curSemObj.label;
+
+      const curRes = calcSemester(state.data[state.currentSem]);
+      document.getElementById('sem-avg').textContent = curRes.avg !== null ? curRes.avg.toFixed(2) : '-';
+      document.getElementById('sem-credits').textContent = `${curRes.credits}단위 반영`;
+
+      let allWeighted = 0;
+      let allCredits = 0;
+      SEMESTERS.forEach(s => {
+        const r = calcSemester(state.data[s.id]);
+        allWeighted += r.weightedSum;
+        allCredits += r.credits;
+      });
+      const totalAvg = allCredits > 0 ? allWeighted / allCredits : null;
+      document.getElementById('total-avg').textContent = totalAvg !== null ? totalAvg.toFixed(2) : '-';
+      document.getElementById('total-credits').textContent = `총 ${allCredits}단위 반영`;
+
+      renderTabs();
+    }
+
+    function renderAll() {
+      renderTable();
+      updateSummary();
+    }
+
+    function calcRank() {
+      const total = parseFloat(document.getElementById('total-students').value);
+      const rank = parseFloat(document.getElementById('my-rank').value);
+      const pEl = document.getElementById('res-percent');
+      const g9El = document.getElementById('res-grade9');
+      const g5El = document.getElementById('res-grade5');
+
+      if (!total || !rank || total <= 0 || rank <= 0 || rank > total) {
+        pEl.textContent = '-';
+        g9El.textContent = '-';
+        g5El.textContent = '-';
+        return;
+      }
+
+      const pct = (rank / total) * 100;
+      pEl.textContent = pct.toFixed(2) + '%';
+
+      const cut9 = [4, 11, 23, 40, 60, 77, 89, 96, 100];
+      let grade9 = 9;
+      for (let i = 0; i < cut9.length; i++) {
+        if (pct <= cut9[i]) { grade9 = i + 1; break; }
+      }
+
+      const cut5 = [10, 34, 66, 90, 100];
+      let grade5 = 5;
+      for (let i = 0; i < cut5.length; i++) {
+        if (pct <= cut5[i]) { grade5 = i + 1; break; }
+      }
+
+      g9El.textContent = grade9 + '등급';
+      g5El.textContent = grade5 + '등급';
+    }
+
+    function copyResult() {
+      let lines = [`[내신 등급 계산 결과 - ${state.system}등급제]`];
+      let allW = 0, allC = 0;
+
+      SEMESTERS.forEach(s => {
+        const r = calcSemester(state.data[s.id]);
+        if (r.avg !== null) {
+          lines.push(`• ${s.label}: ${r.avg.toFixed(2)}등급 (${r.credits}단위)`);
+          allW += r.weightedSum;
+          allC += r.credits;
+        }
+      });
+
+      if (allC === 0) {
+        showToast('먼저 과목 등급을 1개 이상 선택해 주세요');
+        return;
+      }
+
+      lines.push(`▶ 전체 누적 평균: ${(allW / allC).toFixed(2)}등급 (총 ${allC}단위)`);
+      lines.push('https://neis-byte.vercel.app/grade.html');
+
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('계산 결과가 복사되었습니다');
+      }).catch(() => {
+        showToast('복사에 실패했습니다');
+      });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

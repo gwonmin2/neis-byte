@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내신 예상 대학 · 진로별 지원 라인 진단기 (9등급제·5등급제)</title>
+  <meta name="description" content="내신 평균 등급과 희망 직업·학과를 입력하면 상향·적정·안정 예상 대학 라인과 추천 학과, 생기부 세특 키워드까지 한 번에 확인하는 무료 진단 도구입니다.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://neis-byte.vercel.app/univ.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="학생부·내신 도구 모음">
+  <meta property="og:title" content="내신 예상 대학 · 진로별 지원 라인 진단기">
+  <meta property="og:description" content="내 내신 등급과 희망 직업으로 갈 수 있는 예상 대학 라인(상향·적정·안정)과 추천 학과를 5초 만에 확인하세요.">
+  <meta property="og:url" content="https://neis-byte.vercel.app/univ.html">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EU%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --soft: #f7f8fa;
+      --soft-2: #f2f4f6;
+      --line: #e8ebef;
+      --text: #191f28;
+      --sub: #4e5968;
+      --muted: #6b7684;
+      --blue: #3182f6;
+      --blue-dark: #1b64da;
+      --blue-soft: #eef5ff;
+      --red: #e5030f;
+      --red-soft: #fff0f1;
+      --green: #03a65a;
+      --green-soft: #eafaf1;
+      --orange: #d97706;
+      --orange-soft: #fef3c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--soft);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 네비게이션 */
+    .navbar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sub);
+      padding: 7px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { background: var(--soft-2); color: var(--text); }
+    .nav-link.active { background: var(--blue-soft); color: var(--blue); }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    .hero { margin-bottom: 22px; }
+    .hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .hero p { font-size: 15px; color: var(--sub); }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    /* 저장된 내신 불러오기 배너 */
+    .sync-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--blue-soft);
+      border: 1px solid #d0e3ff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .sync-banner.show { display: flex; flex-wrap: wrap; }
+    .sync-btn {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sync-btn:hover { background: var(--blue-dark); }
+
+    /* 토글 스위치 */
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .segment {
+      display: inline-flex;
+      background: var(--soft-2);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .segment button {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .segment button.active {
+      background: var(--bg);
+      color: var(--blue);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 입력 필드 */
+    .field-group { margin-bottom: 20px; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .field-hint { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+
+    .gpa-input-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .gpa-number {
+      width: 110px;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--blue);
+      text-align: center;
+      outline: none;
+    }
+    .gpa-number:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.12);
+    }
+    .gpa-slider {
+      flex: 1;
+      accent-color: var(--blue);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.12);
+    }
+
+    /* 희망 계열 칩 */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--sub);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { background: var(--soft-2); color: var(--text); }
+    .chip.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .submit-btn:hover { background: var(--blue-dark); }
+
+    /* 결과 영역 */
+    .result-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .result-title { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+    .result-meta { font-size: 13.5px; color: var(--sub); }
+    .result-meta strong { color: var(--blue); }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tier-box {
+      border-radius: 14px;
+      padding: 18px 16px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+    }
+    .tier-box.up { background: #fff5f5; border-color: #ffd8dc; }
+    .tier-box.fit { background: var(--blue-soft); border-color: #c9e0ff; }
+    .tier-box.safe { background: var(--green-soft); border-color: #c2ebd6; }
+
+    .tier-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tier-box.up .tier-tag { background: #ffe0e4; color: #c9182b; }
+    .tier-box.fit .tier-tag { background: #d6e8ff; color: #1b64da; }
+    .tier-box.safe .tier-tag { background: #cef2df; color: #027a42; }
+
+    .tier-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .tier-univs {
+      font-size: 13.5px;
+      color: var(--sub);
+      line-height: 1.55;
+    }
+
+    .special-note {
+      display: none;
+      background: var(--orange-soft);
+      border-left: 4px solid var(--orange);
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #78350f;
+      margin-bottom: 16px;
+    }
+    .special-note.show { display: block; }
+
+    /* 추천 학과 & 생기부 키워드 */
+    .rec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .rec-box {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .rec-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .btn {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--blue); color: #ffffff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-soft { background: var(--soft-2); color: var(--sub); }
+    .btn-soft:hover { background: #e5e8eb; color: var(--text); }
+
+    /* 면책 안내 박스 */
+    .disclaimer {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--muted);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+    .disclaimer strong { color: var(--text); }
+
+    /* 가이드 & FAQ */
+    .section-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .section-desc { font-size: 14px; color: var(--sub); margin-bottom: 14px; }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .guide-table th, .guide-table td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+    }
+    .guide-table th { background: var(--soft); font-weight: 700; color: var(--sub); white-space: nowrap; }
+
+    .faq-item { border-top: 1px solid var(--line); padding: 14px 0; }
+    .faq-item:first-of-type { border-top: none; }
+    .faq-q { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .faq-a { font-size: 14px; color: var(--sub); }
+
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 32px; }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #191f28;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 22px; }
+      .card { padding: 18px; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .rec-grid { grid-template-columns: 1fr; }
+      .nav-inner { padding: 0 12px; }
+      .brand { font-size: 14px; }
+      .nav-link { font-size: 12.5px; padding: 6px 8px; }
+      .guide-table { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>학생부·내신 도구
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">바이트 계산기</a>
+        <a class="nav-link" href="/grade.html">내신 등급</a>
+        <a class="nav-link" href="/check.html">금지어 검사기</a>
+        <a class="nav-link active" href="/univ.html">예상 대학</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>내신 예상 대학 · 지원 라인 진단기</h1>
+      <p>내신 평균 등급과 희망 직업·학과를 입력하면 참고용 지원 라인과 추천 학과, 생기부 탐구 키워드를 정리해 드립니다.</p>
+    </header>
+
+    <!-- 입력 카드 -->
+    <section class="card">
+      <div class="sync-banner" id="sync-banner">
+        <span id="sync-text">내신 계산기에 저장된 평균 등급이 있습니다.</span>
+        <button type="button" class="sync-btn" onclick="applySavedGpa()">내 내신 불러오기</button>
+      </div>
+
+      <div class="top-controls">
+        <div class="segment" aria-label="등급제 선택">
+          <button type="button" id="sys-9" class="active" onclick="setSystem(9)">9등급제</button>
+          <button type="button" id="sys-5" onclick="setSystem(5)">5등급제 (고교학점제)</button>
+        </div>
+        <div class="segment" aria-label="전형 성향 선택">
+          <button type="button" id="type-gyogwa" class="active" onclick="setTrackType('gyogwa')">학생부교과 (내신 위주)</button>
+          <button type="button" id="type-jonghap" onclick="setTrackType('jonghap')">학생부종합 (세특·활동 우수)</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">
+          <span>내신 평균 등급</span>
+          <span class="field-hint" id="gpa-range-hint">1.00 ~ 9.00 사이 입력</span>
+        </div>
+        <div class="gpa-input-row">
+          <input type="number" id="gpa-input" class="gpa-number" value="2.50" min="1.00" max="9.00" step="0.05" oninput="syncFromInput()">
+          <input type="range" id="gpa-slider" class="gpa-slider" value="2.50" min="1.00" max="9.00" step="0.05" oninput="syncFromSlider()">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">
+          <span>희망 직업 또는 관심 학과</span>
+          <span class="field-hint">직접 입력하거나 아래 버튼을 선택하세요</span>
+        </div>
+        <input type="text" id="career-input" placeholder="예: 개발자, 간호사, 교사, 경영학과, 체육, 심리상담사, 반도체..." oninput="onCareerTextInput()">
+        <div class="chip-wrap" id="chip-wrap"></div>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="diagnose()">예상 대학 라인 확인하기</button>
+    </section>
+
+    <!-- 결과 카드 -->
+    <section class="card" id="result-card">
+      <div class="result-head">
+        <h2 class="result-title" id="res-title">내신 2.50등급 예상 지원 라인</h2>
+        <span class="result-meta" id="res-meta"></span>
+      </div>
+
+      <div class="special-note" id="special-note"></div>
+
+      <div class="tier-grid">
+        <div class="tier-box up">
+          <span class="tier-tag">상향 · 도전 라인</span>
+          <div class="tier-name" id="up-name">-</div>
+          <div class="tier-univs" id="up-univs">-</div>
+        </div>
+        <div class="tier-box fit">
+          <span class="tier-tag">적정 · 목표 라인</span>
+          <div class="tier-name" id="fit-name">-</div>
+          <div class="tier-univs" id="fit-univs">-</div>
+        </div>
+        <div class="tier-box safe">
+          <span class="tier-tag">안정 · 소신 라인</span>
+          <div class="tier-name" id="safe-name">-</div>
+          <div class="tier-univs" id="safe-univs">-</div>
+        </div>
+      </div>
+
+      <div class="rec-grid">
+        <div class="rec-box">
+          <div class="rec-title" id="rec-major-title">희망 진로 추천 학과</div>
+          <div class="tag-list" id="rec-majors"></div>
+        </div>
+        <div class="rec-box">
+          <div class="rec-title">추천 생기부 세특·탐구 키워드</div>
+          <div class="tag-list" id="rec-keywords"></div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-soft" href="/">바이트 계산기로 세특 쓰기</a>
+          <a class="btn btn-soft" href="/check.html">생기부 금지어 검사</a>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="copyDiagnosis()">진단 결과 복사하기</button>
+      </div>
+
+      <div class="disclaimer">
+        <strong>※ 안내: 본 결과는 정확한 합격 예측이 아닙니다.</strong><br>
+        최근 일반고 수시 학생부교과·종합 전형의 대략적인 입시 경향을 바탕으로 정리한 <strong>참고용 가이드</strong>입니다. 실제 합격 가능성은 대학별 반영 과목·수능 최저학력기준·학과 인기(의약학/컴공/교대 등)·고교 유형(일반고/특목·자사고)·생기부 경쟁력에 따라 크게 달라지므로, 실제 원서 접수 시에는 반드시 대학 입학처 전년도 입결 자료와 담임 선생님 상담을 기준으로 판단하세요.
+      </div>
+    </section>
+
+    <!-- SEO & 입시 가이드 섹션 -->
+    <section class="card">
+      <h2 class="section-title">내신 등급별 일반고 수시 지원 라인 참고표</h2>
+      <p class="section-desc">일반고 학생부교과 전형 기준의 대략적인 구간이며, 수능 최저 유무와 학과에 따라 0.3~0.7등급 이상 차이가 발생할 수 있습니다.</p>
+
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>9등급제 기준</th>
+            <th>5등급제 환산(참고)</th>
+            <th>대표 대학군 (참고용)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1.0 ~ 1.4등급</td><td>1.0 ~ 1.1등급</td><td>의치한약수, 서울대·연세대·고려대(SKY), KAIST 등 최상위권</td></tr>
+          <tr><td>1.5 ~ 1.9등급</td><td>1.1 ~ 1.3등급</td><td>서강대·성균관대·한양대(서성한), 중앙대·경희대·한국외대·시립대(중경외시)</td></tr>
+          <tr><td>2.0 ~ 2.5등급</td><td>1.3 ~ 1.6등급</td><td>건국대·동국대·홍익대(건동홍), 숙명여대, 서울 상위권·교대(일부)</td></tr>
+          <tr><td>2.6 ~ 3.2등급</td><td>1.6 ~ 2.0등급</td><td>국민대·숭실대·세종대·단국대(국숭세단), 인하대·아주대·에리카, 지거국(부산·경북 등)</td></tr>
+          <tr><td>3.3 ~ 4.0등급</td><td>2.0 ~ 2.5등급</td><td>광운대·명지대·상명대·가톨릭대(광명상가), 인천대·가천대·경기대(인가경), 지거국 중위권</td></tr>
+          <tr><td>4.1 ~ 5.0등급</td><td>2.5 ~ 3.1등급</td><td>수도권 중위권(수원대·강남대·용인대·한신대 등), 충청·강원·지방 국립대</td></tr>
+          <tr><td>5.1등급 이하</td><td>3.1등급 이하</td><td>지방 사립대, 수도권·지방 우수 전문대학(취업 특화 학과 포함)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:16px; font-weight:800; margin:24px 0 4px;">자주 묻는 질문 (FAQ)</h3>
+
+      <div class="faq-item">
+        <div class="faq-q">Q1. 학생부교과와 학생부종합은 내신 컷이 얼마나 다른가요?</div>
+        <div class="faq-a">학생부교과 전형은 내신 등급이 정량적으로 가장 중요하며 수능 최저학력기준 충족 여부가 변수가 됩니다. 반면 학생부종합 전형은 세특·탐구 역량·전공 적합성이 함께 평가되므로, 활동 완성도가 높다면 교과 컷보다 0.2~0.5등급 이상 상향 합격하는 사례도 나옵니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q2. 5등급제 내신은 어떻게 예상 대학을 계산하나요?</div>
+        <div class="faq-a">고교학점제 5등급제는 1등급이 상위 10%(기존 9등급제 약 1~2.4등급 구간)로 폭이 넓어졌습니다. 본 도구는 누적 백분위 기준으로 9등급제 구간에 대략적으로 대응해 참고 라인을 보여주며, 5등급제 첫 입시 데이터가 누적되기 전까지는 백분위·원점수·세특 경쟁력이 더욱 중요해집니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q3. 아까 내신 계산기에서 입력한 점수를 바로 쓸 수 있나요?</div>
+        <div class="faq-a">네. 상단 '내신 등급' 메뉴에서 과목별 점수를 입력해 두셨다면 이 페이지 상단에 자동으로 '내 내신 불러오기' 버튼이 표시됩니다. 클릭 한 번으로 본인의 누적 평균 등급과 등급제를 그대로 가져와 진단할 수 있습니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q4. 희망 직업을 아직 못 정했는데 어떻게 쓰면 좋을까요?</div>
+        <div class="faq-a">입력 칸을 비워두거나 관심 가는 계열 버튼(예: IT·개발, 경영·금융, 미디어 등)을 여러 개 번갈아 눌러보며 추천 학과와 생기부 세특 키워드를 비교해 보세요. 마음에 드는 키워드를 골라 상단 '바이트 계산기'에서 바로 초안을 작성해 볼 수 있습니다.</div>
+      </div>
+    </section>
+
+    <footer>
+      © 학생부·내신 도구 모음 · 본 서비스는 무료 참고용 진로·입시 가이드입니다.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">복사되었습니다</div>
+
+  <script>
+    const GRADE_STORAGE_KEY = 'neis_grade_calc_v1';
+
+    let currentSystem = 9;
+    let currentTrackType = 'gyogwa';
+    let selectedCareerKey = 'it';
+    let savedGpaInfo = null;
+
+    const TIERS = [
+      { name: '최상위권 (의치한약수·SKY)', univs: '서울대 · 연세대 · 고려대 · KAIST · 포스텍 · 의예/치의/한의/약학/수의예' },
+      { name: '상위권 (서성한·중경외시)', univs: '서강대 · 성균관대 · 한양대 · 중앙대 · 경희대 · 한국외대 · 서울시립대 · 이화여대' },
+      { name: '인서울 중상위 (건동홍·숙명)', univs: '건국대 · 동국대 · 홍익대 · 숙명여대 · 서울과기대 · 교육대(일부)' },
+      { name: '인서울·거점국립 (국숭세단·인아)', univs: '국민대 · 숭실대 · 세종대 · 단국대 · 인하대 · 아주대 · 한양대(ERICA) · 부산대 · 경북대' },
+      { name: '서울·수도권 주요 (광명상가·인가경)', univs: '광운대 · 명지대 · 상명대 · 가톨릭대 · 인천대 · 가천대 · 경기대 · 충남대 · 전남대' },
+      { name: '수도권·지방 국립대권', univs: '수원대 · 강남대 · 용인대 · 한신대 · 안양대 · 충북대 · 강원대 · 전북대 · 공주대' },
+      { name: '지방 사립·취업 특화 대학권', univs: '대전/충청·영남·호남 주요 사립대 · 수도권/지방 취업 특화 전문대학(간호·IT·보건 등)' }
+    ];
+
+    const CAREERS = {
+      it: {
+        label: 'IT·개발·AI',
+        match: ['개발', '컴퓨터', '컴공', '코딩', '프로그래머', '인공지능', 'ai', '소프트웨어', '데이터', '보안', '게임', 'it'],
+        majors: ['컴퓨터공학과', '소프트웨어학과', '인공지능학과', '데이터사이언스학과', '정보보안학과'],
+        keywords: ['알고리즘 효율성 비교', '머신러닝 모델 구현', '데이터 시각화 탐구', '오픈소스·웹 프로젝트']
+      },
+      med: {
+        label: '의학·약학·수의',
+        match: ['의사', '의대', '의예', '약사', '약대', '치과', '치대', '한의사', '한의대', '수의사', '수의대'],
+        majors: ['의예과', '치의예과', '약학과', '한의예과', '수의예과'],
+        keywords: ['질병 발병 기전 탐구', '신약 전달 시스템 분석', '의료 윤리·공공의료', '생명과학 심화 실험'],
+        special: '의치한약수 계열은 일반 학과와 달리 전국 최상위권(9등급제 기준 약 1.0~1.5등급대 + 높은 수능 최저)이 요구됩니다. 현재 내신이 해당 구간보다 낮다면 생명·보건·간호 계열이나 정시·편입 경로도 함께 검토해 보세요.'
+      },
+      nurse: {
+        label: '간호·보건·바이오',
+        match: ['간호', '보건', '물리치료', '작업치료', '방사선', '임상병리', '치위생', '생명', '바이오', '제약'],
+        majors: ['간호학과', '생명공학과', '물리치료학과', '임상병리학과', '보건행정학과'],
+        keywords: ['환자 안전·감염 관리', '유전자 가위(CRISPR) 윤리', '고령화 시대 지역보건', '항체·백신 작용 원리']
+      },
+      eng: {
+        label: '공학·반도체·기계',
+        match: ['공학', '반도체', '전자', '전기', '기계', '화학공학', '화공', '신소재', '건축', '토목', '항공', '우주', '로봇', '자동차'],
+        majors: ['전자공학과', '반도체공학과', '기계공학과', '화학공학과', '신소재공학과', '건축학과'],
+        keywords: ['반도체 공정 미세화 한계', '친환경 에너지 효율 설계', '열역학·유체역학 응용', '스마트 팩토리·로봇 제어']
+      },
+      biz: {
+        label: '경영·경제·금융',
+        match: ['경영', '경제', '금융', '회계', '세무', '마케팅', '마케터', '창업', 'ceo', '은행', '증권', '무역', '상경'],
+        majors: ['경영학과', '경제학과', '금융공학과', '회계·세무학과', '국제무역학과'],
+        keywords: ['ESG 경영과 기업가치', '행동경제학 소비 심리', '금리 변동과 거시경제', '플랫폼 비즈니스 수익모델']
+      },
+      media: {
+        label: '미디어·콘텐츠·디자인',
+        match: ['미디어', 'pd', '방송', '언론', '기자', '광고', '홍보', '영상', '유튜버', '영화', '디자인', '웹툰', '콘텐츠'],
+        majors: ['미디어커뮤니케이션학과', '언론정보학과', '광고홍보학과', '시각디자인학과', '문화콘텐츠학과'],
+        keywords: ['알고리즘과 확증편향', 'OTT 산업과 콘텐츠 전략', '숏폼 미디어의 수용자 심리', '브랜드 스토리텔링 분석']
+      },
+      edu: {
+        label: '교육·교사·사범',
+        match: ['교사', '선생님', '교육', '사범', '교대', '초등', '국어교육', '영어교육', '수학교육', '역사교육', '유아교육'],
+        majors: ['초등교육과(교대)', '교육학과', '국어/영어/수학교육과', '유아교육과', '특수교육과'],
+        keywords: ['에듀테크·AI 맞춤 교육', '학습 격차 해소 방안', '멘토링·또래 학습 사례', '교육 과정과 평가 방식 탐구']
+      },
+      law: {
+        label: '법·행정·공무원',
+        match: ['법', '변호사', '검사', '판사', '경찰', '공무원', '행정', '외교', '정치', '국제', '로스쿨'],
+        majors: ['행정학과', '정치외교학과', '법학과', '경찰행정학과', '국제학부'],
+        keywords: ['AI 저작권·디지털 법제', '지방소멸과 공공정책', '헌법상 기본권 충돌 사례', '국제 분쟁과 외교 협상']
+      },
+      psych: {
+        label: '심리·상담·사회복지',
+        match: ['심리', '상담', '사회복지', '복지', '사회학', '인간', '청소년', '아동'],
+        majors: ['심리학과', '상담심리학과', '사회복지학과', '사회학과', '아동청소년학과'],
+        keywords: ['청소년 SNS 중독과 자존감', '인지편향과 의사결정 실험', '사회적 약자 복지 사각지대', '스트레스 대처 기제 분석']
+      },
+      human: {
+        label: '인문·어문·역사',
+        match: ['인문', '국문', '영문', '영어', '일본어', '중국어', '통역', '번역', '역사', '사학', '철학', '작가', '문학'],
+        majors: ['국어국문학과', '영어영문학과', '사학과', '철학과', '통번역학과'],
+        keywords: ['시대별 문학 작품 비교', '사료 비판과 역사 해석', '번역에서의 문화적 맥락', '현대 사회의 윤리적 딜레마']
+      },
+      sport: {
+        label: '체육·스포츠',
+        match: ['체육', '스포츠', '볼링', '축구', '야구', '농구', '트레이너', '재활', '운동', '선수', '체대', '코치'],
+        majors: ['체육교육과', '스포츠과학과', '스포츠산업·마케팅학과', '운동재활복지학과', '사회체육학과'],
+        keywords: ['스포츠 생체역학·동작 분석', '운동 손상 예방과 테이핑', '데이터 기반 경기력 분석', '스포츠 마케팅과 팬덤 산업'],
+        special: '체육·예체능 계열은 내신뿐만 아니라 실기 비중이 높은 대학과 비실기(학생부종합·스포츠산업 등) 전형이 나뉩니다. 지원 희망 대학의 실기 반영 여부를 꼭 먼저 확인하세요.'
+      },
+      sci: {
+        label: '자연과학·수학·물리',
+        match: ['수학', '물리', '화학', '지구과학', '천문', '우주과학', '통계', '과학자', '연구원'],
+        majors: ['수학과', '통계학과', '물리학과', '화학과', '천문우주학과'],
+        keywords: ['미적분·확률의 실생활 모델링', '양자역학 기초 개념 탐구', '반응속도·촉매 실험 설계', '기후 변화 데이터 통계 분석']
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function initChips() {
+      const wrap = document.getElementById('chip-wrap');
+      wrap.innerHTML = '';
+      Object.entries(CAREERS).forEach(([key, cfg]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (selectedCareerKey === key ? ' active' : '');
+        btn.textContent = cfg.label;
+        btn.onclick = () => {
+          selectedCareerKey = key;
+          document.getElementById('career-input').value = '';
+          updateChipActive();
+          diagnose();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function updateChipActive() {
+      const buttons = document.querySelectorAll('#chip-wrap .chip');
+      const keys = Object.keys(CAREERS);
+      buttons.forEach((b, i) => {
+        b.classList.toggle('active', keys[i] === selectedCareerKey);
+      });
+    }
+
+    function onCareerTextInput() {
+      const val = document.getElementById('career-input').value.trim().toLowerCase();
+      if (!val) return;
+      for (const [key, cfg] of Object.entries(CAREERS)) {
+        if (cfg.match.some(m => val.includes(m))) {
+          selectedCareerKey = key;
+          updateChipActive();
+          break;
+        }
+      }
+    }
+
+    function setSystem(sys) {
+      currentSystem = sys;
+      document.getElementById('sys-9').classList.toggle('active', sys === 9);
+      document.getElementById('sys-5').classList.toggle('active', sys === 5);
+
+      const input = document.getElementById('gpa-input');
+      const slider = document.getElementById('gpa-slider');
+      const maxVal = sys === 9 ? 9.0 : 5.0;
+
+      input.max = maxVal;
+      slider.max = maxVal;
+      document.getElementById('gpa-range-hint').textContent = `1.00 ~ ${maxVal.toFixed(2)} 사이 입력`;
+
+      let cur = parseFloat(input.value) || 2.0;
+      if (cur > maxVal) cur = maxVal;
+      if (cur < 1) cur = 1;
+      input.value = cur.toFixed(2);
+      slider.value = cur.toFixed(2);
+      diagnose();
+    }
+
+    function setTrackType(type) {
+      currentTrackType = type;
+      document.getElementById('type-gyogwa').classList.toggle('active', type === 'gyogwa');
+      document.getElementById('type-jonghap').classList.toggle('active', type === 'jonghap');
+      diagnose();
+    }
+
+    function syncFromInput() {
+      const input = document.getElementById('gpa-input');
+      const slider = document.getElementById('gpa-slider');
+      const maxVal = currentSystem === 9 ? 9 : 5;
+      let v = parseFloat(input.value);
+      if (!isNaN(v)) {
+        if (v < 1) v = 1;
+        if (v > maxVal) v = maxVal;
+        slider.value = v;
+        diagnose();
+      }
+    }
+
+    function syncFromSlider() {
+      const input = document.getElementById('gpa-input');
+      const slider = document.getElementById('gpa-slider');
+      input.value = parseFloat(slider.value).toFixed(2);
+      diagnose();
+    }
+
+    // 5등급제 -> 9등급제 대략적 백분위 환산
+    function toNineScale(gpa, sys) {
+      if (sys === 9) return gpa;
+      // 1.0->1.0, 1.5->2.1, 2.0->3.2, 2.5->4.1, 3.0->5.0, 4.0->6.8, 5.0->8.5
+      if (gpa <= 2.0) return 1.0 + (gpa - 1.0) * 2.2;
+      if (gpa <= 3.0) return 3.2 + (gpa - 2.0) * 1.8;
+      if (gpa <= 4.0) return 5.0 + (gpa - 3.0) * 1.8;
+      return Math.min(9.0, 6.8 + (gpa - 4.0) * 1.7);
+    }
+
+    function getTierIndex(effectiveGpa) {
+      if (effectiveGpa <= 1.45) return 0;
+      if (effectiveGpa <= 1.95) return 1;
+      if (effectiveGpa <= 2.55) return 2;
+      if (effectiveGpa <= 3.25) return 3;
+      if (effectiveGpa <= 4.05) return 4;
+      if (effectiveGpa <= 5.05) return 5;
+      return 6;
+    }
+
+    function diagnose() {
+      const rawVal = parseFloat(document.getElementById('gpa-input').value);
+      const maxVal = currentSystem === 9 ? 9.0 : 5.0;
+      if (isNaN(rawVal) || rawVal < 1 || rawVal > maxVal) return;
+
+      const customCareer = document.getElementById('career-input').value.trim();
+      const careerObj = CAREERS[selectedCareerKey];
+
+      let eq9 = toNineScale(rawVal, currentSystem);
+      // 학종 선택 시 생기부 우수 가정 0.3등급 보정(참고용)
+      const effectiveGpa = currentTrackType === 'jonghap' ? Math.max(1.0, eq9 - 0.3) : eq9;
+
+      const fitIdx = getTierIndex(effectiveGpa);
+      const upIdx = Math.max(0, fitIdx - 1);
+      const safeIdx = Math.min(TIERS.length - 1, fitIdx + 1);
+
+      const displayCareer = customCareer ? customCareer : careerObj.label;
+      document.getElementById('res-title').textContent = `내신 ${rawVal.toFixed(2)}등급 · ${displayCareer} 예상 라인`;
+
+      const sysText = currentSystem === 9
+        ? '9등급제 기준'
+        : `5등급제 기준 (9등급제 약 ${eq9.toFixed(1)}등급대 환산)`;
+      const trackText = currentTrackType === 'jonghap' ? '학생부종합 (세특 우수 가정)' : '학생부교과 기준';
+      document.getElementById('res-meta').innerHTML = `<strong>${sysText}</strong> · ${trackText}`;
+
+      // 상향 / 적정 / 안정 채우기
+      if (fitIdx === 0) {
+        document.getElementById('up-name').textContent = '최상위권 인기학과 도전';
+        document.getElementById('up-univs').textContent = '서울대 최상위 학과 · 의예과(메이저) · 치의/한의/약학(수도권)';
+      } else {
+        document.getElementById('up-name').textContent = TIERS[upIdx].name;
+        document.getElementById('up-univs').textContent = TIERS[upIdx].univs;
+      }
+
+      document.getElementById('fit-name').textContent = TIERS[fitIdx].name;
+      document.getElementById('fit-univs').textContent = TIERS[fitIdx].univs;
+
+      if (fitIdx === TIERS.length - 1) {
+        document.getElementById('safe-name').textContent = '안정·취업 특화 학과';
+        document.getElementById('safe-univs').textContent = '지역 우수 전문대 보건·IT·공업계열 · 계약학과 · 지역 사립대';
+      } else {
+        document.getElementById('safe-name').textContent = TIERS[safeIdx].name;
+        document.getElementById('safe-univs').textContent = TIERS[safeIdx].univs;
+      }
+
+      // 특수 계열 안내 (의치한약수, 체육 등)
+      const noteEl = document.getElementById('special-note');
+      if (careerObj.special) {
+        noteEl.textContent = '💡 ' + careerObj.special;
+        noteEl.classList.add('show');
+      } else {
+        noteEl.classList.remove('show');
+      }
+
+      // 추천 학과 & 세특 키워드
+      document.getElementById('rec-major-title').textContent = `'${displayCareer}' 관련 추천 학과`;
+      document.getElementById('rec-majors').innerHTML = careerObj.majors
+        .map(m => `<span class="tag-item">${escapeHtml(m)}</span>`).join('');
+      document.getElementById('rec-keywords').innerHTML = careerObj.keywords
+        .map(k => `<span class="tag-item"># ${escapeHtml(k)}</span>`).join('');
+    }
+
+    function checkSavedGrade() {
+      try {
+        const raw = localStorage.getItem(GRADE_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.data) return;
+
+        let allW = 0, allC = 0;
+        const sys = parsed.system === 5 ? 5 : 9;
+        Object.values(parsed.data).forEach(rows => {
+          rows.forEach(r => {
+            const c = parseFloat(r.credit);
+            const g = parseInt(r.grade, 10);
+            if (!isNaN(c) && c > 0 && !isNaN(g) && g >= 1 && g <= sys) {
+              allW += c * g;
+              allC += c;
+            }
+          });
+        });
+
+        if (allC > 0) {
+          const avg = allW / allC;
+          savedGpaInfo = { avg, sys };
+          document.getElementById('sync-text').innerHTML =
+            `내신 계산기에 저장된 <strong>${sys}등급제 평균 ${avg.toFixed(2)}등급</strong>을 발견했습니다.`;
+          document.getElementById('sync-banner').classList.add('show');
+        }
+      } catch (e) {}
+    }
+
+    function applySavedGpa() {
+      if (!savedGpaInfo) return;
+      setSystem(savedGpaInfo.sys);
+      document.getElementById('gpa-input').value = savedGpaInfo.avg.toFixed(2);
+      document.getElementById('gpa-slider').value = savedGpaInfo.avg.toFixed(2);
+      diagnose();
+      showToast('내신 계산기 평균 등급을 불러왔습니다');
+    }
+
+    function copyDiagnosis() {
+      const title = document.getElementById('res-title').textContent;
+      const up = document.getElementById('up-name').textContent;
+      const fit = document.getElementById('fit-name').textContent;
+      const safe = document.getElementById('safe-name').textContent;
+
+      const text = [
+        `[${title}]`,
+        `• 상향 도전: ${up}`,
+        `• 적정 목표: ${fit}`,
+        `• 안정 지원: ${safe}`,
+        `※ 참고용 가이드이며 정확한 합격 예측이 아닙니다.`,
+        `👉 https://neis-byte.vercel.app/univ.html`
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('진단 결과가 복사되었습니다');
+      }).catch(() => {
+        showToast('복사에 실패했습니다');
+      });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    initChips();
+    checkSavedGrade();
+    diagnose();
+  </script>
+</body>
+</html>
